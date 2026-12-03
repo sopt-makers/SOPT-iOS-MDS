@@ -230,6 +230,62 @@ const parseTokenName = (name) => {
   return { base: name, state: null };
 };
 
+// SwiftUI용 베이스 컬러. 토큰에서 바로 생성하고, UIKit의 BaseColor와 동일하게 카탈로그(SPI)에만 연다.
+StyleDictionary.registerFormat({
+  name: 'ios/swift-color-base-swiftui',
+  format: ({ dictionary }) => {
+    let output = fileHeader('BaseColor+SwiftUI.swift').replace('import UIKit', 'import SwiftUI');
+    output += '// MARK: - Base Color (SwiftUI)\n\n';
+    output += '@_spi(MDSCatalog) public enum MDSBaseColor {\n';
+
+    for (const token of dictionary.allTokens) {
+      const name = `${token.path[2]}${token.path[token.path.length - 1]}`;
+      const { r, g, b } = hexToRGB(token.$value ?? token.value);
+      output += `    public static let ${name} = Color(.sRGB, red: ${r}, green: ${g}, blue: ${b})\n`;
+    }
+
+    output += '}\n';
+    return output;
+  }
+});
+
+StyleDictionary.registerFormat({
+  name: 'ios/swift-color-base-catalog-swiftui',
+  format: ({ dictionary }) => {
+    let output = fileHeader('BaseColorCatalogData+SwiftUI.swift').replace('import UIKit', 'import SwiftUI');
+    output += '// MARK: - Base Color Catalog Data (SwiftUI)\n\n';
+    output += '@_spi(MDSCatalog) public struct MDSBaseColorCatalogEntry: Sendable {\n';
+    output += '    public let name: String\n';
+    output += '    public let color: Color\n';
+    output += '}\n\n';
+    output += '@_spi(MDSCatalog) public enum MDSBaseColorCatalogData {\n';
+
+    const groups = new Map();
+    for (const token of dictionary.allTokens) {
+      const colorName = token.path[2];
+      const shade = token.path[token.path.length - 1];
+      if (!groups.has(colorName)) groups.set(colorName, []);
+      groups.get(colorName).push(shade);
+    }
+
+    for (const [colorName, shades] of groups.entries()) {
+      output += `    public static let ${colorName}: [MDSBaseColorCatalogEntry] = [\n`;
+      for (const shade of shades) {
+        output += `        .init(name: "${colorName}.${shade}", color: MDSBaseColor.${colorName}${shade}),\n`;
+      }
+      output += `    ]\n`;
+    }
+
+    output += '\n    public static let groups: [(paletteName: String, entries: [MDSBaseColorCatalogEntry])] = [\n';
+    for (const [colorName] of groups.entries()) {
+      output += `        ("${capitalize(colorName)}", ${colorName}),\n`;
+    }
+    output += '    ]\n';
+    output += '}\n';
+    return output;
+  }
+});
+
 StyleDictionary.registerFormat({
   name: 'ios/swift-color-base-catalog',
   format: ({ dictionary }) => {
@@ -464,6 +520,102 @@ StyleDictionary.registerFormat({
   }
 });
 
+// SwiftUI용 시맨틱 컬러. UIKit을 거치지 않고 SwiftUI 베이스(MDSBaseColor)를 참조한다.
+StyleDictionary.registerFormat({
+  name: 'ios/swift-color-semantic-swiftui',
+  format: ({ dictionary }) => {
+    let output = fileHeader('SemanticColor+SwiftUI.swift').replace('import UIKit', 'import SwiftUI');
+    output += '// MARK: - Semantic Color (SwiftUI)\n\n';
+    output += 'public enum MDSSemanticColor {\n';
+
+    const resolveColor = (token) => {
+      const rawValue = token.original?.$value ?? token.original?.value ?? token.$value ?? token.value;
+      const baseRef = resolveBaseColorReference(rawValue);
+      if (!baseRef) throw new Error(`Cannot resolve base color reference for token "${token.path.join('.')}" (value: ${JSON.stringify(rawValue)})`);
+      return `MDS${baseRef}`;
+    };
+
+    // { bg: { neutral: { base: [], states: { default: [] } } } }
+    const tree = {};
+    for (const token of dictionary.allTokens) {
+      const [, level1, level2, variant] = token.path;
+      const { base, state } = parseTokenName(variant);
+      tree[level1] ??= {};
+      tree[level1][level2] ??= { base: [], states: {} };
+      if (state) (tree[level1][level2].states[base] ??= []).push({ state, token });
+      else tree[level1][level2].base.push({ variant, token });
+    }
+
+    for (const [level1, level2Map] of Object.entries(tree)) {
+      output += `\n    public enum ${capitalize(level1)} {\n`;
+
+      for (const [level2, { base, states }] of Object.entries(level2Map)) {
+        output += `\n        public enum ${capitalize(level2)} {\n`;
+
+        for (const { variant, token } of base) {
+          const opacity = token.original?.$extensions?.opacity;
+          const valueExpr = opacity !== undefined ? `${resolveColor(token)}.opacity(${opacity})` : resolveColor(token);
+          output += `            public static let ${toSwiftName(variant)} = ${valueExpr}\n`;
+        }
+
+        for (const [group, entries] of Object.entries(states)) {
+          output += `\n            public enum ${toSwiftName(capitalize(group))} {\n`;
+          for (const { state, token } of entries) {
+            output += `                public static let ${state} = ${resolveColor(token)}\n`;
+          }
+          output += '            }\n';
+        }
+
+        output += '        }\n';
+      }
+
+      output += '    }\n';
+    }
+
+    output += '}\n';
+    return output;
+  }
+});
+
+StyleDictionary.registerFormat({
+  name: 'ios/swift-color-semantic-datasource-swiftui',
+  format: ({ dictionary }) => {
+    let output = '//\n//  ColorTokenDataSource+SwiftUI.swift\n//  MDSStoryBook\n//\n';
+    output += '//  Auto-generated by Style Dictionary. Do not edit manually.\n//\n\n';
+    output += 'import MDS\n\n';
+    output += 'enum MDSColorTokenDataSource {\n';
+    output += '    static let sections: [MDSColorTokenSection] = [\n';
+
+    const sections = new Map();
+    for (const token of dictionary.allTokens) {
+      const [, level1, level2, variant] = token.path;
+      const title = `${capitalize(level1)} / ${capitalize(level2)}`;
+      if (!sections.has(title)) sections.set(title, { base: [], state: [] });
+
+      const rawValue = token.original?.$value ?? token.original?.value ?? token.$value ?? token.value;
+      const { base, state } = parseTokenName(variant);
+      const path = `MDSSemanticColor.${capitalize(level1)}.${capitalize(level2)}`;
+
+      sections.get(title)[state ? 'state' : 'base'].push({
+        displayName: state ? `${base} · ${state}` : base,
+        swiftRef: state ? `${path}.${toSwiftName(capitalize(base))}.${state}` : `${path}.${toSwiftName(base)}`,
+        baseTokenPath: resolveBaseTokenPath(rawValue),
+      });
+    }
+
+    for (const [title, { base, state }] of sections.entries()) {
+      output += `        .init(title: "${title}", items: [\n`;
+      for (const item of [...base, ...state]) {
+        output += `            .init(name: "${item.displayName}", color: ${item.swiftRef}, baseTokenPath: "${item.baseTokenPath}"),\n`;
+      }
+      output += '        ]),\n';
+    }
+
+    output += '    ]\n}\n';
+    return output;
+  }
+});
+
 const sd = new StyleDictionary({
   usesDtcg: true,
   log: { warnings: 'disabled' },
@@ -488,6 +640,11 @@ const sd = new StyleDictionary({
           format: 'ios/swift-color-base',
           filter: (token) => token.path[0] === 'color' && token.path[1] === 'base'
         },
+        {
+          destination: 'BaseColor+SwiftUI.swift',
+          format: 'ios/swift-color-base-swiftui',
+          filter: (token) => token.path[0] === 'color' && token.path[1] === 'base'
+        },
 	{
           destination: 'BaseRadius.swift',
           format: 'ios/swift-radius',
@@ -505,6 +662,11 @@ const sd = new StyleDictionary({
           filter: (token) => token.path[0] === 'color' && token.path[1] === 'base'
         },
         {
+          destination: 'BaseColorCatalogData+SwiftUI.swift',
+          format: 'ios/swift-color-base-catalog-swiftui',
+          filter: (token) => token.path[0] === 'color' && token.path[1] === 'base'
+        },
+        {
           destination: 'BaseTypographyCatalogData.swift',
           format: 'ios/swift-typography-catalog',
           filter: (token) => token.path[0] === 'typography' && typeof (token.$value ?? token.value) !== 'object'
@@ -518,6 +680,11 @@ const sd = new StyleDictionary({
         {
           destination: 'ColorTokenDataSource.swift',
           format: 'ios/swift-color-semantic-datasource',
+          filter: (token) => token.path[0] === 'color' && token.path[1] !== 'base'
+        },
+        {
+          destination: 'ColorTokenDataSource+SwiftUI.swift',
+          format: 'ios/swift-color-semantic-datasource-swiftui',
           filter: (token) => token.path[0] === 'color' && token.path[1] !== 'base'
         }
       ]
@@ -545,6 +712,11 @@ const sd = new StyleDictionary({
         {
           destination: 'SemanticColor.swift',
           format: 'ios/swift-color-semantic',
+          filter: (token) => token.path[0] === 'color' && token.path[1] !== 'base'
+        },
+        {
+          destination: 'SemanticColor+SwiftUI.swift',
+          format: 'ios/swift-color-semantic-swiftui',
           filter: (token) => token.path[0] === 'color' && token.path[1] !== 'base'
         }
       ]
