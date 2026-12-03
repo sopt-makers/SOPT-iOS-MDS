@@ -30,8 +30,10 @@ struct TokenCategoryView: View {
         .navigationTitle("Token")
         .navigationDestination(for: TokenCategory.self) { category in
             switch category {
+            case .color: SemanticColorTokenView()
             case .typography: TypographyTokenView()
             case .baseTypography: BaseTypographyView()
+            case .baseColor: BaseColorTokenView()
             default: Text(category.rawValue)
             }
         }
