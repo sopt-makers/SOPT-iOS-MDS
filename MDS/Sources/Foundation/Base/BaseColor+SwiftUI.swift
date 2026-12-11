@@ -9,7 +9,7 @@ import SwiftUI
 
 // MARK: - Base Color (SwiftUI)
 
-@_spi(MDSCatalog) public enum MDSBaseColor {
+@_spi(MDSCatalog) public enum SwiftUIBaseColor {
     public static let gray0 = Color(.sRGB, red: 1.000, green: 1.000, blue: 1.000)
     public static let gray10 = Color(.sRGB, red: 0.988, green: 0.988, blue: 0.988)
     public static let gray20 = Color(.sRGB, red: 0.965, green: 0.965, blue: 0.965)

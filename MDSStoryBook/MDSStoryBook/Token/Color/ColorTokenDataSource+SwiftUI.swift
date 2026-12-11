@@ -7,8 +7,8 @@
 
 import MDS
 
-enum MDSColorTokenDataSource {
-    static let sections: [MDSColorTokenSection] = [
+enum SwiftUIColorTokenDataSource {
+    static let sections: [SwiftUIColorTokenSection] = [
         .init(title: "Bg / Neutral", items: [
             .init(name: "inverse", color: MDSSemanticColor.Bg.Neutral.inverse, baseTokenPath: "color.base.gray.10"),
             .init(name: "bold", color: MDSSemanticColor.Bg.Neutral.bold, baseTokenPath: "color.base.gray.500"),

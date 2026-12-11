@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct SemanticColorTokenView: View {
-    private let sections = MDSColorTokenDataSource.sections
+    private let sections = SwiftUIColorTokenDataSource.sections
     
     var body: some View {
         List {
@@ -28,7 +28,7 @@ struct SemanticColorTokenView: View {
 }
 
 private struct ColorTokenRow: View {
-    let token: MDSColorTokenItem
+    let token: SwiftUIColorTokenItem
 
     var body: some View {
         HStack(spacing: 12) {

@@ -10,7 +10,7 @@ import SwiftUI
 @_spi(MDSCatalog) import MDS
 
 struct BaseColorTokenView: View {
-    private let groups = MDSBaseColorCatalogData.groups
+    private let groups = SwiftUIBaseColorCatalogData.groups
     
     var body: some View {
         List {
@@ -30,7 +30,7 @@ struct BaseColorTokenView: View {
 }
 
 private struct BaseColorTokenRow: View {
-    let entry: MDSBaseColorCatalogEntry
+    let entry: SwiftUIBaseColorCatalogEntry
 
     var body: some View {
         HStack(spacing: 12) {
