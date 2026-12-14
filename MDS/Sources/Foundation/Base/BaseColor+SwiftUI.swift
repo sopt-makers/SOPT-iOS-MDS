@@ -80,4 +80,13 @@ import SwiftUI
     public static let yellow800 = Color(.sRGB, red: 0.447, green: 0.325, blue: 0.118)
     public static let yellow900 = Color(.sRGB, red: 0.325, green: 0.255, blue: 0.137)
     public static let yellow950 = Color(.sRGB, red: 0.192, green: 0.165, blue: 0.118)
+    public static let pink100 = Color(.sRGB, red: 1.000, green: 0.945, blue: 0.965)
+    public static let pink200 = Color(.sRGB, red: 1.000, green: 0.827, blue: 0.890)
+    public static let pink300 = Color(.sRGB, red: 1.000, green: 0.494, blue: 0.678)
+    public static let purple100 = Color(.sRGB, red: 0.980, green: 0.965, blue: 1.000)
+    public static let purple200 = Color(.sRGB, red: 0.933, green: 0.882, blue: 1.000)
+    public static let purple300 = Color(.sRGB, red: 0.761, green: 0.573, blue: 1.000)
+    public static let mint100 = Color(.sRGB, red: 0.898, green: 1.000, blue: 0.965)
+    public static let mint200 = Color(.sRGB, red: 0.827, green: 1.000, blue: 0.941)
+    public static let mint300 = Color(.sRGB, red: 0.325, green: 1.000, blue: 0.753)
 }

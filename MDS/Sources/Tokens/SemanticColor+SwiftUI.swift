@@ -99,6 +99,27 @@ public enum MDSSemanticColor {
         }
     }
 
+    public enum Deco {
+
+        public enum Pink {
+            public static let pink100 = SwiftUIBaseColor.pink100
+            public static let pink200 = SwiftUIBaseColor.pink200
+            public static let pink300 = SwiftUIBaseColor.pink300
+        }
+
+        public enum Purple {
+            public static let purple100 = SwiftUIBaseColor.purple100
+            public static let purple200 = SwiftUIBaseColor.purple200
+            public static let purple300 = SwiftUIBaseColor.purple300
+        }
+
+        public enum Mint {
+            public static let mint100 = SwiftUIBaseColor.mint100
+            public static let mint200 = SwiftUIBaseColor.mint200
+            public static let mint300 = SwiftUIBaseColor.mint300
+        }
+    }
+
     public enum Fg {
 
         public enum Neutral {

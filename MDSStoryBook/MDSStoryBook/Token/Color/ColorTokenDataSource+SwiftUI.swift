@@ -59,6 +59,21 @@ enum SwiftUIColorTokenDataSource {
             .init(name: "basement · hover", color: MDSSemanticColor.Bg.Layer.Basement.hover, baseTokenPath: "color.base.gray.800"),
             .init(name: "default · hover", color: MDSSemanticColor.Bg.Layer.Default.hover, baseTokenPath: "color.base.gray.800"),
         ]),
+        .init(title: "Deco / Pink", items: [
+            .init(name: "pink100", color: MDSSemanticColor.Deco.Pink.pink100, baseTokenPath: "color.base.pink.100"),
+            .init(name: "pink200", color: MDSSemanticColor.Deco.Pink.pink200, baseTokenPath: "color.base.pink.200"),
+            .init(name: "pink300", color: MDSSemanticColor.Deco.Pink.pink300, baseTokenPath: "color.base.pink.300"),
+        ]),
+        .init(title: "Deco / Purple", items: [
+            .init(name: "purple100", color: MDSSemanticColor.Deco.Purple.purple100, baseTokenPath: "color.base.purple.100"),
+            .init(name: "purple200", color: MDSSemanticColor.Deco.Purple.purple200, baseTokenPath: "color.base.purple.200"),
+            .init(name: "purple300", color: MDSSemanticColor.Deco.Purple.purple300, baseTokenPath: "color.base.purple.300"),
+        ]),
+        .init(title: "Deco / Mint", items: [
+            .init(name: "mint100", color: MDSSemanticColor.Deco.Mint.mint100, baseTokenPath: "color.base.mint.100"),
+            .init(name: "mint200", color: MDSSemanticColor.Deco.Mint.mint200, baseTokenPath: "color.base.mint.200"),
+            .init(name: "mint300", color: MDSSemanticColor.Deco.Mint.mint300, baseTokenPath: "color.base.mint.300"),
+        ]),
         .init(title: "Fg / Neutral", items: [
             .init(name: "bold", color: MDSSemanticColor.Fg.Neutral.bold, baseTokenPath: "color.base.gray.10"),
             .init(name: "default", color: MDSSemanticColor.Fg.Neutral.`default`, baseTokenPath: "color.base.gray.100"),
