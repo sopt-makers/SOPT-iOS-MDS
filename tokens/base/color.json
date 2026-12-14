@@ -292,6 +292,48 @@
           "$value": "#312A1E",
           "$type": "color"
         }
+      },
+      "pink": {
+        "100": {
+          "$value": "#FFF1F6",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#FFD3E3",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#FF7EAD",
+          "$type": "color"
+        }
+      },
+      "purple": {
+        "100": {
+          "$value": "#FAF6FF",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#EEE1FF",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#C292FF",
+          "$type": "color"
+        }
+      },
+      "mint": {
+        "100": {
+          "$value": "#E5FFF6",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#D3FFF0",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#53FFC0",
+          "$type": "color"
+        }
       }
     }
   }
