@@ -11,7 +11,7 @@ icon.{name}.{style}
 - `name`: 아이콘 의미 (예: `alarm`, `arrowDown`, `checkCircle`)
 - `style`: `filled` / `outlined` 중 하나. 브랜드 로고(`apple`, `github`, `googleColor` 등)처럼 스타일이 하나뿐인 아이콘도 있습니다.
 
-현재 총 160개 아이콘, `filled`/`outlined` 조합으로 254개의 asset이 `MDS/Sources/Foundation/Resources/Icons/Icon.xcassets`에 Figma 섹션과 같은 카테고리 폴더로 나뉘어 존재합니다. 전체 목록과 실제 값은 [`MDSIcon.swift`](../MDS/Sources/Tokens/MDSIcon.swift)가 SSOT이며, 앱 안에서는 MDSStoryBook 카탈로그(Icon 탭)에서 시각적으로 확인할 수 있습니다.
+현재 총 164개 아이콘, `filled`/`outlined` 조합으로 259개의 asset이 `MDS/Sources/Foundation/Resources/Icons/Icon.xcassets`에 Figma 섹션과 같은 카테고리 폴더로 나뉘어 존재합니다. 전체 목록과 실제 값은 [`MDSIcon.swift`](../MDS/Sources/Tokens/MDSIcon.swift)가 SSOT이며, 앱 안에서는 MDSStoryBook 카탈로그(Icon 탭)에서 시각적으로 확인할 수 있습니다.
 
 아이콘은 Figma 아이콘 페이지의 섹션과 동일하게 10개 카테고리로 나뉩니다.
 

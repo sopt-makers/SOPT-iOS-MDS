@@ -150,6 +150,7 @@ public enum MDSIcon: String, CaseIterable, Sendable {
     case imageUpOutlined = "icon.imageUp.outlined"
     case infoCircleFilled = "icon.infoCircle.filled"
     case infoCircleOutlined = "icon.infoCircle.outlined"
+    case instagramBadgeFilled = "icon.instagramBadge.filled"
     case instagramFilled = "icon.instagram.filled"
     case italicOutlined = "icon.italic.outlined"
     case kakaoFilled = "icon.kakao.filled"
@@ -199,6 +200,8 @@ public enum MDSIcon: String, CaseIterable, Sendable {
     case plusCircleOutlined = "icon.plusCircle.outlined"
     case plusSquareFilled = "icon.plusSquare.filled"
     case plusSquareOutlined = "icon.plusSquare.outlined"
+    case pokeFilled = "icon.poke.filled"
+    case pokeOutlined = "icon.poke.outlined"
     case powerOutlined = "icon.power.outlined"
     case refreshOutlined = "icon.refresh.outlined"
     case repeatOutlined = "icon.repeat.outlined"
@@ -212,6 +215,7 @@ public enum MDSIcon: String, CaseIterable, Sendable {
     case settingsOutlined = "icon.settings.outlined"
     case shareOutlined = "icon.share.outlined"
     case slidersOutlined = "icon.sliders.outlined"
+    case starFilled = "icon.star.filled"
     case switchHorizontalOutlined = "icon.switchHorizontal.outlined"
     case switchVerticalOutlined = "icon.switchVertical.outlined"
     case thumbsDownFilled = "icon.thumbsDown.filled"
@@ -258,6 +262,7 @@ public enum MDSIcon: String, CaseIterable, Sendable {
     case xCircleFilled = "icon.xCircle.filled"
     case xCircleOutlined = "icon.xCircle.outlined"
     case xCloseOutlined = "icon.xClose.outlined"
+    case youtubeFilled = "icon.youtube.filled"
     case zoomInFilled = "icon.zoomIn.filled"
     case zoomInOutlined = "icon.zoomIn.outlined"
     case zoomOutFilled = "icon.zoomOut.filled"
@@ -338,6 +343,7 @@ public extension MDSIcon {
         public static let messageAlertOutlined: MDSIcon = .messageAlertOutlined
         public static let clapDefaultOutlined: MDSIcon = .clapDefaultOutlined
         public static let clapRoundOutlined: MDSIcon = .clapRoundOutlined
+        public static let starFilled: MDSIcon = .starFilled
 
         public static let all: [MDSIcon] = [
             .messageChatFilled,
@@ -385,6 +391,7 @@ public extension MDSIcon {
             .messageAlertOutlined,
             .clapDefaultOutlined,
             .clapRoundOutlined,
+            .starFilled,
         ]
     }
 
@@ -467,6 +474,8 @@ public extension MDSIcon {
         public static let thumbsDownOutlined: MDSIcon = .thumbsDownOutlined
         public static let thumbsUpFilled: MDSIcon = .thumbsUpFilled
         public static let thumbsUpOutlined: MDSIcon = .thumbsUpOutlined
+        public static let pokeFilled: MDSIcon = .pokeFilled
+        public static let pokeOutlined: MDSIcon = .pokeOutlined
 
         public static let all: [MDSIcon] = [
             .alertCircleFilled,
@@ -487,6 +496,8 @@ public extension MDSIcon {
             .thumbsDownOutlined,
             .thumbsUpFilled,
             .thumbsUpOutlined,
+            .pokeFilled,
+            .pokeOutlined,
         ]
     }
 
@@ -845,6 +856,8 @@ public extension MDSIcon {
         public static let kakaoFilled: MDSIcon = .kakaoFilled
         public static let linkedinFilled: MDSIcon = .linkedinFilled
         public static let playstoreFilled: MDSIcon = .playstoreFilled
+        public static let youtubeFilled: MDSIcon = .youtubeFilled
+        public static let instagramBadgeFilled: MDSIcon = .instagramBadgeFilled
 
         public static let all: [MDSIcon] = [
             .appleFilled,
@@ -857,6 +870,8 @@ public extension MDSIcon {
             .kakaoFilled,
             .linkedinFilled,
             .playstoreFilled,
+            .youtubeFilled,
+            .instagramBadgeFilled,
         ]
     }
 }
