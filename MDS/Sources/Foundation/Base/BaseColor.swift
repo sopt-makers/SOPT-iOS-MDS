@@ -80,4 +80,13 @@ import UIKit
     public static let yellow800 = UIColor(red: 0.447, green: 0.325, blue: 0.118, alpha: 1)
     public static let yellow900 = UIColor(red: 0.325, green: 0.255, blue: 0.137, alpha: 1)
     public static let yellow950 = UIColor(red: 0.192, green: 0.165, blue: 0.118, alpha: 1)
+    public static let pink100 = UIColor(red: 1.000, green: 0.945, blue: 0.965, alpha: 1)
+    public static let pink200 = UIColor(red: 1.000, green: 0.827, blue: 0.890, alpha: 1)
+    public static let pink300 = UIColor(red: 1.000, green: 0.494, blue: 0.678, alpha: 1)
+    public static let purple100 = UIColor(red: 0.980, green: 0.965, blue: 1.000, alpha: 1)
+    public static let purple200 = UIColor(red: 0.933, green: 0.882, blue: 1.000, alpha: 1)
+    public static let purple300 = UIColor(red: 0.761, green: 0.573, blue: 1.000, alpha: 1)
+    public static let mint100 = UIColor(red: 0.898, green: 1.000, blue: 0.965, alpha: 1)
+    public static let mint200 = UIColor(red: 0.827, green: 1.000, blue: 0.941, alpha: 1)
+    public static let mint300 = UIColor(red: 0.325, green: 1.000, blue: 0.753, alpha: 1)
 }

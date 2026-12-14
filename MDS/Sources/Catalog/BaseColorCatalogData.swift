@@ -97,6 +97,21 @@ import UIKit
         .init(name: "yellow.900", color: BaseColor.yellow900),
         .init(name: "yellow.950", color: BaseColor.yellow950),
     ]
+    public static let pink: [BaseColorCatalogEntry] = [
+        .init(name: "pink.100", color: BaseColor.pink100),
+        .init(name: "pink.200", color: BaseColor.pink200),
+        .init(name: "pink.300", color: BaseColor.pink300),
+    ]
+    public static let purple: [BaseColorCatalogEntry] = [
+        .init(name: "purple.100", color: BaseColor.purple100),
+        .init(name: "purple.200", color: BaseColor.purple200),
+        .init(name: "purple.300", color: BaseColor.purple300),
+    ]
+    public static let mint: [BaseColorCatalogEntry] = [
+        .init(name: "mint.100", color: BaseColor.mint100),
+        .init(name: "mint.200", color: BaseColor.mint200),
+        .init(name: "mint.300", color: BaseColor.mint300),
+    ]
 
     public static let groups: [(paletteName: String, entries: [BaseColorCatalogEntry])] = [
         ("Gray", gray),
@@ -105,5 +120,8 @@ import UIKit
         ("Red", red),
         ("Green", green),
         ("Yellow", yellow),
+        ("Pink", pink),
+        ("Purple", purple),
+        ("Mint", mint),
     ]
 }

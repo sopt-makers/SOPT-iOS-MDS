@@ -99,6 +99,27 @@ public enum SemanticColor {
         }
     }
 
+    public enum Deco {
+
+        public enum Pink {
+            public static let pink100 = BaseColor.pink100
+            public static let pink200 = BaseColor.pink200
+            public static let pink300 = BaseColor.pink300
+        }
+
+        public enum Purple {
+            public static let purple100 = BaseColor.purple100
+            public static let purple200 = BaseColor.purple200
+            public static let purple300 = BaseColor.purple300
+        }
+
+        public enum Mint {
+            public static let mint100 = BaseColor.mint100
+            public static let mint200 = BaseColor.mint200
+            public static let mint300 = BaseColor.mint300
+        }
+    }
+
     public enum Fg {
 
         public enum Neutral {

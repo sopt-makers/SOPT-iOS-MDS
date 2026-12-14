@@ -97,6 +97,21 @@ import SwiftUI
         .init(name: "yellow.900", color: SwiftUIBaseColor.yellow900),
         .init(name: "yellow.950", color: SwiftUIBaseColor.yellow950),
     ]
+    public static let pink: [SwiftUIBaseColorCatalogEntry] = [
+        .init(name: "pink.100", color: SwiftUIBaseColor.pink100),
+        .init(name: "pink.200", color: SwiftUIBaseColor.pink200),
+        .init(name: "pink.300", color: SwiftUIBaseColor.pink300),
+    ]
+    public static let purple: [SwiftUIBaseColorCatalogEntry] = [
+        .init(name: "purple.100", color: SwiftUIBaseColor.purple100),
+        .init(name: "purple.200", color: SwiftUIBaseColor.purple200),
+        .init(name: "purple.300", color: SwiftUIBaseColor.purple300),
+    ]
+    public static let mint: [SwiftUIBaseColorCatalogEntry] = [
+        .init(name: "mint.100", color: SwiftUIBaseColor.mint100),
+        .init(name: "mint.200", color: SwiftUIBaseColor.mint200),
+        .init(name: "mint.300", color: SwiftUIBaseColor.mint300),
+    ]
 
     public static let groups: [(paletteName: String, entries: [SwiftUIBaseColorCatalogEntry])] = [
         ("Gray", gray),
@@ -105,5 +120,8 @@ import SwiftUI
         ("Red", red),
         ("Green", green),
         ("Yellow", yellow),
+        ("Pink", pink),
+        ("Purple", purple),
+        ("Mint", mint),
     ]
 }

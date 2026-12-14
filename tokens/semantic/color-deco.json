@@ -1,0 +1,48 @@
+{
+  "color": {
+    "deco": {
+      "pink": {
+        "pink100": {
+          "$value": "{color.base.pink.100}",
+          "$type": "color"
+        },
+        "pink200": {
+          "$value": "{color.base.pink.200}",
+          "$type": "color"
+        },
+        "pink300": {
+          "$value": "{color.base.pink.300}",
+          "$type": "color"
+        }
+      },
+      "purple": {
+        "purple100": {
+          "$value": "{color.base.purple.100}",
+          "$type": "color"
+        },
+        "purple200": {
+          "$value": "{color.base.purple.200}",
+          "$type": "color"
+        },
+        "purple300": {
+          "$value": "{color.base.purple.300}",
+          "$type": "color"
+        }
+      },
+      "mint": {
+        "mint100": {
+          "$value": "{color.base.mint.100}",
+          "$type": "color"
+        },
+        "mint200": {
+          "$value": "{color.base.mint.200}",
+          "$type": "color"
+        },
+        "mint300": {
+          "$value": "{color.base.mint.300}",
+          "$type": "color"
+        }
+      }
+    }
+  }
+}

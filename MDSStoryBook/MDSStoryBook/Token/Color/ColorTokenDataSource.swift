@@ -59,6 +59,21 @@ enum ColorTokenDataSource {
             ColorTokenItem(name: "basement · hover", color: SemanticColor.Bg.Layer.Basement.hover, baseTokenPath: "color.base.gray.800"),
             ColorTokenItem(name: "default · hover", color: SemanticColor.Bg.Layer.Default.hover, baseTokenPath: "color.base.gray.800"),
         ]),
+        ColorTokenSection(title: "Deco / Pink", items: [
+            ColorTokenItem(name: "pink100", color: SemanticColor.Deco.Pink.pink100, baseTokenPath: "color.base.pink.100"),
+            ColorTokenItem(name: "pink200", color: SemanticColor.Deco.Pink.pink200, baseTokenPath: "color.base.pink.200"),
+            ColorTokenItem(name: "pink300", color: SemanticColor.Deco.Pink.pink300, baseTokenPath: "color.base.pink.300"),
+        ]),
+        ColorTokenSection(title: "Deco / Purple", items: [
+            ColorTokenItem(name: "purple100", color: SemanticColor.Deco.Purple.purple100, baseTokenPath: "color.base.purple.100"),
+            ColorTokenItem(name: "purple200", color: SemanticColor.Deco.Purple.purple200, baseTokenPath: "color.base.purple.200"),
+            ColorTokenItem(name: "purple300", color: SemanticColor.Deco.Purple.purple300, baseTokenPath: "color.base.purple.300"),
+        ]),
+        ColorTokenSection(title: "Deco / Mint", items: [
+            ColorTokenItem(name: "mint100", color: SemanticColor.Deco.Mint.mint100, baseTokenPath: "color.base.mint.100"),
+            ColorTokenItem(name: "mint200", color: SemanticColor.Deco.Mint.mint200, baseTokenPath: "color.base.mint.200"),
+            ColorTokenItem(name: "mint300", color: SemanticColor.Deco.Mint.mint300, baseTokenPath: "color.base.mint.300"),
+        ]),
         ColorTokenSection(title: "Fg / Neutral", items: [
             ColorTokenItem(name: "bold", color: SemanticColor.Fg.Neutral.bold, baseTokenPath: "color.base.gray.10"),
             ColorTokenItem(name: "default", color: SemanticColor.Fg.Neutral.`default`, baseTokenPath: "color.base.gray.100"),
