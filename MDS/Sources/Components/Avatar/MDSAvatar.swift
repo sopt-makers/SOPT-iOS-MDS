@@ -7,12 +7,11 @@ import UIKit
 
 public final class MDSAvatar: UIView {
 
-    // MARK: - Nested Types
+    // MARK: - Deprecated
 
-    public enum Variant {
-        case ghost
-        case subtle
-    }
+    // TODO: 다음 메이저 버전에서 제거 — `MDSAvatarVariant`로 대체됨
+    @available(*, deprecated, renamed: "MDSAvatarVariant", message: "다음 메이저 버전에서 제거됩니다.")
+    public typealias Variant = MDSAvatarVariant
 
     // MARK: - Private Views
 
@@ -45,20 +44,62 @@ public final class MDSAvatar: UIView {
         didSet { layer.borderColor = strokeColor.cgColor }
     }
 
-    private let size: CGFloat
-    private let variant: Variant
+    private let diameter: CGFloat
+    private let strokeWeight: CGFloat
+    private let variant: MDSAvatarVariant
 
     // MARK: - Init
 
-    /// - Parameter size: 권고 사이즈 — 24, 32, 48, 56, 72, 80, 120, 180 (단위: pt)
-    public init(
-        size: CGFloat,
-        variant: Variant = .ghost,
+    /// - Parameter size: 아바타의 지름. `MDSAvatarSize` 참고.
+    public convenience init(
+        size: MDSAvatarSize,
+        variant: MDSAvatarVariant = .ghost,
         image: UIImage? = nil,
         hasStroke: Bool = false,
         strokeColor: UIColor = SemanticColor.Stroke.Secondary.default
     ) {
-        self.size = size
+        self.init(
+            diameter: size.rawValue,
+            strokeWeight: size.strokeWeight,
+            variant: variant,
+            image: image,
+            hasStroke: hasStroke,
+            strokeColor: strokeColor
+        )
+    }
+
+    /// 지름을 직접 입력하는 방식. 기존 동작(stroke 두께 계산 포함)을 그대로 유지한다.
+    // TODO: 다음 메이저 버전에서 제거 — 이 init과 아래 `legacyStrokeWeight(for:)`를 함께 제거.
+    //       제거 후에는 private designated init을 `MDSAvatarSize`를 받는 init 하나로 합쳐
+    //       `diameter`/`strokeWeight` 프로퍼티를 `size: MDSAvatarSize`로 되돌릴 수 있다.
+    @available(*, deprecated, message: "MDSAvatarSize를 사용하세요. 다음 메이저 버전에서 제거됩니다.")
+    public convenience init(
+        size: CGFloat,
+        variant: MDSAvatarVariant = .ghost,
+        image: UIImage? = nil,
+        hasStroke: Bool = false,
+        strokeColor: UIColor = SemanticColor.Stroke.Secondary.default
+    ) {
+        self.init(
+            diameter: size,
+            strokeWeight: Self.legacyStrokeWeight(for: size),
+            variant: variant,
+            image: image,
+            hasStroke: hasStroke,
+            strokeColor: strokeColor
+        )
+    }
+
+    private init(
+        diameter: CGFloat,
+        strokeWeight: CGFloat,
+        variant: MDSAvatarVariant,
+        image: UIImage?,
+        hasStroke: Bool,
+        strokeColor: UIColor
+    ) {
+        self.diameter = diameter
+        self.strokeWeight = strokeWeight
         self.variant = variant
         self.image = image
         self.hasStroke = hasStroke
@@ -75,21 +116,21 @@ public final class MDSAvatar: UIView {
     // MARK: - Layout
 
     public override var intrinsicContentSize: CGSize {
-        CGSize(width: size, height: size)
+        CGSize(width: diameter, height: diameter)
     }
 
     // MARK: - Setup
 
     private func setupUI() {
-        layer.cornerRadius = size / 2
+        layer.cornerRadius = diameter / 2
         layer.borderWidth = hasStroke ? strokeWeight : 0
         layer.borderColor = strokeColor.cgColor
         layer.masksToBounds = true
 
-        backgroundColor = variant.backgroundColor
+        backgroundColor = variantBackgroundColor
 
         fallbackIconView.image = MDSIcon.userFilled.image.withRenderingMode(.alwaysTemplate)
-        fallbackIconView.tintColor = variant.iconTintColor
+        fallbackIconView.tintColor = variantIconTintColor
     }
 
     private func setupLayout() {
@@ -97,8 +138,8 @@ public final class MDSAvatar: UIView {
         // 프레임 기반 레이아웃(autoresizing)과 충돌하지 않도록 autoresizing mask 제약은 끈다.
         translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            widthAnchor.constraint(equalToConstant: size),
-            heightAnchor.constraint(equalToConstant: size)
+            widthAnchor.constraint(equalToConstant: diameter),
+            heightAnchor.constraint(equalToConstant: diameter)
         ])
 
         addSubview(profileImageView)
@@ -113,8 +154,8 @@ public final class MDSAvatar: UIView {
         NSLayoutConstraint.activate([
             fallbackIconView.centerXAnchor.constraint(equalTo: centerXAnchor),
             fallbackIconView.centerYAnchor.constraint(equalTo: centerYAnchor),
-            fallbackIconView.widthAnchor.constraint(equalToConstant: size / 2),
-            fallbackIconView.heightAnchor.constraint(equalToConstant: size / 2)
+            fallbackIconView.widthAnchor.constraint(equalToConstant: diameter / 2),
+            fallbackIconView.heightAnchor.constraint(equalToConstant: diameter / 2)
         ])
     }
 
@@ -127,27 +168,26 @@ public final class MDSAvatar: UIView {
         fallbackIconView.isHidden = hasImage
     }
 
-    private var strokeWeight: CGFloat {
+    // TODO: `init(size: CGFloat, ...)` 제거 시 함께 삭제
+    private static func legacyStrokeWeight(for size: CGFloat) -> CGFloat {
         if size < 40 { return 1 }
         if size < 64 { return 2 }
         if size < 160 { return 3 }
         if size < 180 { return 4 }
         return 4 * (size / 180)
     }
-}
 
-// MARK: - Variant Appearance
+    // MARK: - Variant Appearance
 
-private extension MDSAvatar.Variant {
-    var backgroundColor: UIColor {
-        switch self {
+    private var variantBackgroundColor: UIColor {
+        switch variant {
         case .ghost: return SemanticColor.Bg.Neutral.ghost
         case .subtle: return SemanticColor.Bg.Neutral.subtle
         }
     }
 
-    var iconTintColor: UIColor {
-        switch self {
+    private var variantIconTintColor: UIColor {
+        switch variant {
         case .ghost, .subtle: return SemanticColor.Fg.Neutral.ghost
         }
     }
