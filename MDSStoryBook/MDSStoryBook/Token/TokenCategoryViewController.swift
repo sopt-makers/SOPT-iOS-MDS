@@ -8,7 +8,7 @@
 import UIKit
 
 final class TokenCategoryViewController: UIViewController {
-    private let categories = ["Color", "Typography", "Spacing", "Radius", "Icon", "Base Color", "Base Typography"]
+    private let categories = TokenCategory.allCases
 
     private let tableView: UITableView = {
         let tableView = UITableView(frame: .zero, style: .insetGrouped)
@@ -50,7 +50,7 @@ extension TokenCategoryViewController: UITableViewDataSource, UITableViewDelegat
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         var cell = tableView.dequeueReusableCell(withIdentifier: "CategoryCell", for: indexPath)
         cell = UITableViewCell(style: .default, reuseIdentifier: "CategoryCell")
-        cell.textLabel?.text = categories[indexPath.row]
+        cell.textLabel?.text = categories[indexPath.row].rawValue
         cell.accessoryType = .disclosureIndicator
         return cell
     }
@@ -58,22 +58,20 @@ extension TokenCategoryViewController: UITableViewDataSource, UITableViewDelegat
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         switch categories[indexPath.row] {
-        case "Color":
+        case .color:
             navigationController?.pushViewController(ColorTokenViewController(), animated: true)
-        case "Typography":
+        case .typography:
             navigationController?.pushViewController(TypographyTokenViewController(), animated: true)
-        case "Spacing":
+        case .spacing:
             navigationController?.pushViewController(SpacingTokenViewController(), animated: true)
-        case "Radius":
+        case .radius:
             navigationController?.pushViewController(RadiusTokenViewController(), animated: true)
-        case "Icon":
+        case .icon:
             navigationController?.pushViewController(IconTokenViewController(), animated: true)
-        case "Base Color":
+        case .baseColor:
             navigationController?.pushViewController(BaseColorTokenViewController(), animated: true)
-        case "Base Typography":
+        case .baseTypography:
             navigationController?.pushViewController(BaseTypographyTokenViewController(), animated: true)
-        default:
-            break
         }
     }
 }
