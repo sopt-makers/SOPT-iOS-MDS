@@ -7,13 +7,6 @@ import UIKit
 
 public final class MDSAvatar: UIView {
 
-    // MARK: - Nested Types
-
-    public enum Variant {
-        case ghost
-        case subtle
-    }
-
     // MARK: - Private Views
 
     private let profileImageView: UIImageView = {
@@ -38,22 +31,22 @@ public final class MDSAvatar: UIView {
     }
 
     public var hasStroke: Bool {
-        didSet { layer.borderWidth = hasStroke ? strokeWeight : 0 }
+        didSet { layer.borderWidth = hasStroke ? size.strokeWeight : 0 }
     }
 
     public var strokeColor: UIColor {
         didSet { layer.borderColor = strokeColor.cgColor }
     }
 
-    private let size: CGFloat
-    private let variant: Variant
+    private let size: MDSAvatarSize
+    private let variant: MDSAvatarVariant
 
     // MARK: - Init
 
-    /// - Parameter size: 권고 사이즈 — 24, 32, 48, 56, 72, 80, 120, 180 (단위: pt)
+    /// - Parameter size: 아바타의 지름. `MDSAvatarSize` 참고.
     public init(
-        size: CGFloat,
-        variant: Variant = .ghost,
+        size: MDSAvatarSize,
+        variant: MDSAvatarVariant = .ghost,
         image: UIImage? = nil,
         hasStroke: Bool = false,
         strokeColor: UIColor = SemanticColor.Stroke.Secondary.default
@@ -75,21 +68,21 @@ public final class MDSAvatar: UIView {
     // MARK: - Layout
 
     public override var intrinsicContentSize: CGSize {
-        CGSize(width: size, height: size)
+        CGSize(width: size.rawValue, height: size.rawValue)
     }
 
     // MARK: - Setup
 
     private func setupUI() {
-        layer.cornerRadius = size / 2
-        layer.borderWidth = hasStroke ? strokeWeight : 0
+        layer.cornerRadius = size.rawValue / 2
+        layer.borderWidth = hasStroke ? size.strokeWeight : 0
         layer.borderColor = strokeColor.cgColor
         layer.masksToBounds = true
 
-        backgroundColor = variant.backgroundColor
+        backgroundColor = variantBackgroundColor
 
         fallbackIconView.image = MDSIcon.userFilled.image.withRenderingMode(.alwaysTemplate)
-        fallbackIconView.tintColor = variant.iconTintColor
+        fallbackIconView.tintColor = variantIconTintColor
     }
 
     private func setupLayout() {
@@ -97,8 +90,8 @@ public final class MDSAvatar: UIView {
         // 프레임 기반 레이아웃(autoresizing)과 충돌하지 않도록 autoresizing mask 제약은 끈다.
         translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            widthAnchor.constraint(equalToConstant: size),
-            heightAnchor.constraint(equalToConstant: size)
+            widthAnchor.constraint(equalToConstant: size.rawValue),
+            heightAnchor.constraint(equalToConstant: size.rawValue)
         ])
 
         addSubview(profileImageView)
@@ -113,8 +106,8 @@ public final class MDSAvatar: UIView {
         NSLayoutConstraint.activate([
             fallbackIconView.centerXAnchor.constraint(equalTo: centerXAnchor),
             fallbackIconView.centerYAnchor.constraint(equalTo: centerYAnchor),
-            fallbackIconView.widthAnchor.constraint(equalToConstant: size / 2),
-            fallbackIconView.heightAnchor.constraint(equalToConstant: size / 2)
+            fallbackIconView.widthAnchor.constraint(equalToConstant: size.rawValue / 2),
+            fallbackIconView.heightAnchor.constraint(equalToConstant: size.rawValue / 2)
         ])
     }
 
@@ -127,27 +120,17 @@ public final class MDSAvatar: UIView {
         fallbackIconView.isHidden = hasImage
     }
 
-    private var strokeWeight: CGFloat {
-        if size < 40 { return 1 }
-        if size < 64 { return 2 }
-        if size < 160 { return 3 }
-        if size < 180 { return 4 }
-        return 4 * (size / 180)
-    }
-}
+    // MARK: - Variant Appearance
 
-// MARK: - Variant Appearance
-
-private extension MDSAvatar.Variant {
-    var backgroundColor: UIColor {
-        switch self {
+    private var variantBackgroundColor: UIColor {
+        switch variant {
         case .ghost: return SemanticColor.Bg.Neutral.ghost
         case .subtle: return SemanticColor.Bg.Neutral.subtle
         }
     }
 
-    var iconTintColor: UIColor {
-        switch self {
+    private var variantIconTintColor: UIColor {
+        switch variant {
         case .ghost, .subtle: return SemanticColor.Fg.Neutral.ghost
         }
     }

@@ -12,7 +12,7 @@ final class AvatarViewController: UIViewController {
         let title: String
         let hasStroke: Bool
         let hasImage: Bool
-        let avatarVariant: MDSAvatar.Variant
+        let avatarVariant: MDSAvatarVariant
     }
 
     private let variants: [Variant] = [
@@ -24,7 +24,7 @@ final class AvatarViewController: UIViewController {
         Variant(title: "Subtle + Stroke", hasStroke: true, hasImage: false, avatarVariant: .subtle),
     ]
 
-    private let recommendedSizes: [CGFloat] = [24, 32, 48, 56, 72, 80, 120, 180]
+    private let recommendedSizes: [MDSAvatarSize] = [.s24, .s32, .s48, .s56, .s72, .s80, .s120, .s180]
 
     private let rainbowColors: [UIColor] = [
         SemanticColor.Stroke.Brand.default,
@@ -83,13 +83,9 @@ final class AvatarViewController: UIViewController {
         for variant in variants {
             contentStack.addArrangedSubview(makeVariantSection(variant: variant, sizes: recommendedSizes))
         }
-
-        contentStack.addArrangedSubview(makeSectionHeader("커스텀 사이즈"))
-        contentStack.addArrangedSubview(makeCard(sizes: [44], hasStroke: false, hasImage: false))
-        contentStack.addArrangedSubview(makeCard(sizes: [44], hasStroke: true, hasImage: true))
     }
 
-    private func makeVariantSection(variant: Variant, sizes: [CGFloat]) -> UIView {
+    private func makeVariantSection(variant: Variant, sizes: [MDSAvatarSize]) -> UIView {
         let header = makeSectionHeader(variant.title)
         let card = makeCard(
             sizes: sizes,
@@ -107,10 +103,10 @@ final class AvatarViewController: UIViewController {
     }
 
     private func makeCard(
-        sizes: [CGFloat],
+        sizes: [MDSAvatarSize],
         hasStroke: Bool,
         hasImage: Bool,
-        avatarVariant: MDSAvatar.Variant = .ghost
+        avatarVariant: MDSAvatarVariant = .ghost
     ) -> UIView {
         let card = UIView()
         card.backgroundColor = SemanticColor.Bg.Dim.default
@@ -150,11 +146,11 @@ final class AvatarViewController: UIViewController {
     }
 
     private func makeSizeRow(
-        size: CGFloat,
+        size: MDSAvatarSize,
         hasStroke: Bool,
         hasImage: Bool,
         strokeColor: UIColor,
-        avatarVariant: MDSAvatar.Variant = .ghost
+        avatarVariant: MDSAvatarVariant = .ghost
     ) -> UIView {
         let rowStack = UIStackView()
         rowStack.axis = .horizontal
@@ -162,7 +158,7 @@ final class AvatarViewController: UIViewController {
         rowStack.spacing = 16
 
         let sizeLabel = UILabel()
-        sizeLabel.text = "\(Int(size))pt"
+        sizeLabel.text = "\(Int(size.rawValue))pt"
         sizeLabel.font = .monospacedDigitSystemFont(ofSize: 12, weight: .medium)
         sizeLabel.textColor = SemanticColor.Fg.Neutral.subtle
         sizeLabel.textAlignment = .right
@@ -172,7 +168,7 @@ final class AvatarViewController: UIViewController {
         let avatar = MDSAvatar(
             size: size,
             variant: avatarVariant,
-            image: hasImage ? makeSampleImage(size: size) : nil,
+            image: hasImage ? makeSampleImage(size: size.rawValue) : nil,
             hasStroke: hasStroke,
             strokeColor: strokeColor
         )

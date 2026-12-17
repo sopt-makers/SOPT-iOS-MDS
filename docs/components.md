@@ -202,10 +202,10 @@ search.onSearchTapped = { keyword in /* ... */ }
 ## Avatar
 
 ```swift
-let avatar = MDSAvatar(size: 48, variant: .ghost, image: profileImage, hasStroke: true)
+let avatar = MDSAvatar(size: .s48, variant: .ghost, image: profileImage, hasStroke: true)
 ```
 
-- `size: CGFloat` — 권장 사이즈: 24 / 32 / 48 / 56 / 72 / 80 / 120 / 180pt (자유값도 가능하나 stroke 두께가 이 스케일 기준으로 계산됩니다)
+- `size: MDSAvatarSize` — `.s24` / `.s32` / `.s48` / `.s56` / `.s72` / `.s80` / `.s120` / `.s180` (단위: pt, stroke 두께는 사이즈별로 고정)
 - `variant`: `.ghost` / `.subtle` — `image`가 `nil`일 때 보이는 fallback 배경
 - `image: UIImage?` — `nil`이면 기본 사용자 아이콘 표시
 - `hasStroke` / `strokeColor` — 외곽선 여부와 색상
