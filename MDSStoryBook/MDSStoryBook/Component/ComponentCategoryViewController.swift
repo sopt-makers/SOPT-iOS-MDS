@@ -6,25 +6,8 @@
 import UIKit
 
 final class ComponentCategoryViewController: UIViewController {
-    private enum Category: String, CaseIterable {
-        case avatar = "Avatar"
-        case chip = "Chip"
-        case tag = "Tag"
-        case tab = "Tab"
-        case tabs = "Tabs"
-        case callout = "Callout"
-        case button = "Button"
-        case control = "Control"
-        case input = "Input"
-        case dialog = "Dialog"
-        case snackBar = "SnackBar"
-        case menu = "Menu"
-        case select = "Select"
-        case topNavigation = "TopNavigation"
-    }
 
-
-    private let categories = Category.allCases
+    private let categories = ComponentCategory.allCases
 
     private let tableView: UITableView = {
         let tableView = UITableView(frame: .zero, style: .insetGrouped)
