@@ -1,0 +1,96 @@
+//
+//  MDSChipView.swift
+//  MDS
+//
+//  Created by 최주리 on 12/14/26.
+//
+
+import SwiftUI
+
+public struct MDSChipView: View {
+    
+    @Environment(\.isEnabled) private var isEnabled
+    
+    let size: MDSChipSize
+    let isSelected: Bool
+    let type: MDSChipVariant
+    let label: String
+    let prefixIcon: MDSIcon?
+    let suffixIcon: MDSIcon?
+    let action: (() -> Void)?
+    
+    private var colorToken: MDSChipColorToken<Color> {
+        MDSChipColorToken(
+            variant: type,
+            isSelected: isSelected,
+            isEnabled: isEnabled
+        )
+    }
+    
+    public init(
+        size: MDSChipSize = .medium,
+        isSelected: Bool = false,
+        type: MDSChipVariant = .outlined,
+        label: String = "",
+        prefixIcon: MDSIcon? = nil,
+        suffixIcon: MDSIcon? = nil,
+        action: (() -> Void)? = nil
+    ) {
+        self.size = size
+        self.isSelected = isSelected
+        self.type = type
+        self.label = label
+        self.prefixIcon = prefixIcon
+        self.suffixIcon = suffixIcon
+        self.action = action
+    }
+
+    public var body: some View {
+        ChipView(
+            label: label,
+            size: size,
+            prefixIcon: prefixIcon,
+            suffixIcon: suffixIcon,
+            colorToken: colorToken
+        )
+        .onTapGesture {
+            guard isEnabled else { return }
+            action?()
+        }
+    }
+}
+
+extension MDSChipView {
+    private struct ChipView: View {
+        let label: String
+        let size: MDSChipSize
+        let prefixIcon: MDSIcon?
+        let suffixIcon: MDSIcon?
+        let colorToken: MDSChipColorToken<Color>
+
+        var body: some View {
+            HStack(spacing: size.iconGap) {
+                if let prefixIcon { iconView(prefixIcon) }
+                Text(label)
+                    .typography(size.typography)
+                if let suffixIcon { iconView(suffixIcon) }
+            }
+            .foregroundStyle(colorToken.foreground)
+            .padding(.vertical, size.verticalPadding)
+            .padding(.horizontal, size.horizontalPadding)
+            .background(Capsule().fill(colorToken.background))
+            .overlay {
+                if let stroke = colorToken.stroke {
+                    Capsule().strokeBorder(stroke, lineWidth: 1)
+                }
+            }
+        }
+
+        private func iconView(_ icon: MDSIcon) -> some View {
+            Image(uiImage: icon.image)
+                .renderingMode(.template)
+                .resizable()
+                .frame(width: size.iconSize, height: size.iconSize)
+        }
+    }
+}
