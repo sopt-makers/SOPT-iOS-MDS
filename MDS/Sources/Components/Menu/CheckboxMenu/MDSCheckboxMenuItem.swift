@@ -19,7 +19,7 @@ final class MDSCheckboxMenuItem: MDSMenuItemControl {
 
     private let checkbox: MDSCheckbox = {
         // 제목은 MDSMenuTextStackView가 보여주므로 박스만 그린다.
-        let checkbox = MDSCheckbox(size: LayoutToken.checkboxSizeType)
+        let checkbox = MDSCheckbox(size: LayoutToken.checkboxSize)
         // 터치는 행 전체가 받고, 체크 토글은 컨테이너가 처리한다.
         checkbox.isUserInteractionEnabled = false
         return checkbox
@@ -56,8 +56,7 @@ private extension MDSCheckboxMenuItem {
 
     enum LayoutToken {
         static let minHeight: CGFloat = 40
-        static var checkboxSizeType: MDSCheckbox.Size { .large }
-        static let checkboxSize = MDSCheckbox.SizeToken(size: checkboxSizeType)
+        static var checkboxSize: MDSCheckbox.Size { .large }
         static let contentSpacing = checkboxSize.padding
         static let contentInsets = UIEdgeInsets(
             top: BaseSpacing.Base.s8,
