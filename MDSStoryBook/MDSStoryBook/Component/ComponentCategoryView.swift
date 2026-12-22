@@ -17,6 +17,7 @@ struct ComponentCategoryView: View {
         .navigationDestination(for: ComponentCategory.self) { category in
             switch category {
             case .avatar: AvatarCatalogView()
+            case .chip: ChipCatalogView()
             default: Text(category.rawValue)
             }
         }
