@@ -11,13 +11,13 @@ public struct MDSChipView: View {
     
     @Environment(\.isEnabled) private var isEnabled
     
-    let size: MDSChipSize
-    let isSelected: Bool
-    let type: MDSChipVariant
-    let label: String
-    let prefixIcon: MDSIcon?
-    let suffixIcon: MDSIcon?
-    let action: (() -> Void)?
+    private let size: MDSChipSize
+    private let isSelected: Bool
+    private let type: MDSChipVariant
+    private let label: String
+    private let prefixIcon: MDSIcon?
+    private let suffixIcon: MDSIcon?
+    private let action: (() -> Void)?
     
     private var colorToken: MDSChipColorToken<Color> {
         MDSChipColorToken(
@@ -28,18 +28,18 @@ public struct MDSChipView: View {
     }
     
     public init(
+        _ label: String,
         size: MDSChipSize = .medium,
         isSelected: Bool = false,
         type: MDSChipVariant = .outlined,
-        label: String = "",
         prefixIcon: MDSIcon? = nil,
         suffixIcon: MDSIcon? = nil,
         action: (() -> Void)? = nil
     ) {
+        self.label = label
         self.size = size
         self.isSelected = isSelected
         self.type = type
-        self.label = label
         self.prefixIcon = prefixIcon
         self.suffixIcon = suffixIcon
         self.action = action
@@ -73,6 +73,7 @@ extension MDSChipView {
                 if let prefixIcon { iconView(prefixIcon) }
                 Text(label)
                     .typography(size.typography)
+                    .lineLimit(1)
                 if let suffixIcon { iconView(suffixIcon) }
             }
             .foregroundStyle(colorToken.foreground)
