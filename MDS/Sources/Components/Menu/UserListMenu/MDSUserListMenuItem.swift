@@ -17,7 +17,7 @@ final class MDSUserListMenuItem: MDSMenuItemControl {
 
     init(title: String, description: String?, image: UIImage?) {
         self.textStackView = MDSMenuTextStackView(title: title, description: description)
-        self.avatar = MDSAvatar(size: LayoutToken.avatarSize, variant: .subtle, image: image)
+        self.avatar = MDSAvatar(size: .s32, variant: .subtle, image: image)
         super.init(spacing: LayoutToken.contentSpacing, insets: LayoutToken.contentInsets)
         setupContent()
     }
@@ -41,7 +41,6 @@ final class MDSUserListMenuItem: MDSMenuItemControl {
 private extension MDSUserListMenuItem {
 
     enum LayoutToken {
-        static let avatarSize: CGFloat = 32
         static let contentSpacing = BaseSpacing.Base.s12
         static let contentInsets = UIEdgeInsets(
             top: BaseSpacing.Base.s8,

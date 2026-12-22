@@ -19,7 +19,7 @@ struct SwiftUIRootView: View {
                 .navigationDestination(for: HomeRoute.self) { route in
                     switch route {
                     case .token: TokenCategoryView()
-                    case .component: Text("Component")
+                    case .component: ComponentCategoryView()
                     }
                 }
         }
