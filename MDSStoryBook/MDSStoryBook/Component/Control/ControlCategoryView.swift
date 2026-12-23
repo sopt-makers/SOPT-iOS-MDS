@@ -26,6 +26,7 @@ struct ControlCategoryView: View {
         .navigationDestination(for: ControlCategory.self) { category in
             switch category {
             case .checkbox: CheckboxCatalogView()
+            case .radioButton: RadioButtonCatalogView()
             default: Text(category.rawValue)
             }
         }
