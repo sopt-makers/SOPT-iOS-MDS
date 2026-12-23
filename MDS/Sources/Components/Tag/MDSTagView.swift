@@ -63,6 +63,7 @@ extension MDSTagView {
                 if let icon { iconView(icon) }
                 Text(label)
                     .typography(size.typography)
+                    .lineLimit(1)
             }
             .foregroundStyle(colorToken.foreground)
             .padding(.vertical, size.verticalPadding)
@@ -84,33 +85,4 @@ extension MDSTagView {
             }
         }
     }
-}
-
-#Preview("Variant, Style") {
-    let variants: [MDSTagVariant] = [.default, .primary, .secondary]
-
-    VStack(spacing: 16) {
-        ForEach(variants, id: \.self) { variant in
-            HStack(spacing: 16) {
-                MDSTagView("TAG", variant: variant, style: .solid)
-                MDSTagView("TAG", variant: variant, style: .subtle)
-                MDSTagView("TAG", variant: variant, icon: .plusOutlined)
-            }
-        }
-    }
-    .padding()
-}
-
-#Preview("Size, Shape") {
-    VStack(spacing: 16) {
-        HStack(spacing: 16) {
-            MDSTagView("TAG", size: .small, shape: .pill)
-            MDSTagView("TAG", size: .medium, shape: .pill)
-        }
-        HStack(spacing: 16) {
-            MDSTagView("TAG", size: .small, shape: .rect)
-            MDSTagView("TAG", size: .medium, shape: .rect)
-        }
-    }
-    .padding()
 }
