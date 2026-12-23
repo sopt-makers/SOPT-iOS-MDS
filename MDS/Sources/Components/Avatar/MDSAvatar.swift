@@ -7,11 +7,10 @@ import UIKit
 
 public final class MDSAvatar: UIView {
 
-    // MARK: - Deprecated
+    // MARK: - Nested Types
 
-    // TODO: 다음 메이저 버전에서 제거 — `MDSAvatarVariant`로 대체됨
-    @available(*, deprecated, renamed: "MDSAvatarVariant", message: "다음 메이저 버전에서 제거됩니다.")
     public typealias Variant = MDSAvatarVariant
+    public typealias Size = MDSAvatarSize
 
     // MARK: - Private Views
 
@@ -44,16 +43,17 @@ public final class MDSAvatar: UIView {
         didSet { layer.borderColor = strokeColor.cgColor }
     }
 
+    // TODO: `init(size: CGFloat, ...)` 제거 시 `diameter`/`strokeWeight`를 `size: Size` 하나로 교체
     private let diameter: CGFloat
     private let strokeWeight: CGFloat
-    private let variant: MDSAvatarVariant
+    private let variant: Variant
 
     // MARK: - Init
 
     /// - Parameter size: 아바타의 지름. `MDSAvatarSize` 참고.
     public convenience init(
-        size: MDSAvatarSize,
-        variant: MDSAvatarVariant = .ghost,
+        size: Size,
+        variant: Variant = .ghost,
         image: UIImage? = nil,
         hasStroke: Bool = false,
         strokeColor: UIColor = SemanticColor.Stroke.Secondary.default
@@ -68,14 +68,14 @@ public final class MDSAvatar: UIView {
         )
     }
 
-    /// 지름을 직접 입력하는 방식. 기존 동작(stroke 두께 계산 포함)을 그대로 유지한다.
+    /// 지름을 직접 입력하는 방식. 기존 동작(stroke 두께 계산 포함)을 그대로 유지
     // TODO: 다음 메이저 버전에서 제거 — 이 init과 아래 `legacyStrokeWeight(for:)`를 함께 제거.
     //       제거 후에는 private designated init을 `MDSAvatarSize`를 받는 init 하나로 합쳐
     //       `diameter`/`strokeWeight` 프로퍼티를 `size: MDSAvatarSize`로 되돌릴 수 있다.
     @available(*, deprecated, message: "MDSAvatarSize를 사용하세요. 다음 메이저 버전에서 제거됩니다.")
     public convenience init(
         size: CGFloat,
-        variant: MDSAvatarVariant = .ghost,
+        variant: Variant = .ghost,
         image: UIImage? = nil,
         hasStroke: Bool = false,
         strokeColor: UIColor = SemanticColor.Stroke.Secondary.default
@@ -90,10 +90,11 @@ public final class MDSAvatar: UIView {
         )
     }
 
+    // TODO: `init(size: CGFloat, ...)` 제거 시 `init(size: Size, ...)`와 합치기
     private init(
         diameter: CGFloat,
         strokeWeight: CGFloat,
-        variant: MDSAvatarVariant,
+        variant: Variant,
         image: UIImage?,
         hasStroke: Bool,
         strokeColor: UIColor
