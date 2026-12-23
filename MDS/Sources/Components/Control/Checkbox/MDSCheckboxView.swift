@@ -95,5 +95,6 @@ extension MDSCheckboxView {
         MDSCheckboxView("Disabled", size: .large, isSelected: .constant(true))
             .disabled(true)
     }
-    .padding()
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .background(MDSSemanticColor.Bg.Neutral.default)
 }
