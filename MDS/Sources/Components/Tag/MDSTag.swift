@@ -72,7 +72,7 @@ public final class MDSTag: UIView {
         self.shape = shape
         super.init(frame: .zero)
         
-        setupViews(sizeToken: SizeToken(size: size))
+        setupViews()
         updateAppearance()
     }
 
@@ -83,43 +83,42 @@ public final class MDSTag: UIView {
 
     // MARK: - Setup
 
-    private func setupViews(sizeToken: SizeToken) {
+    private func setupViews() {
         addSubview(stackView)
         stackView.addArrangedSubview(iconImageView)
         stackView.addArrangedSubview(label)
 
         NSLayoutConstraint.activate([
-            heightAnchor.constraint(equalToConstant: sizeToken.height),
+            heightAnchor.constraint(equalToConstant: size.height),
 
             stackView.topAnchor.constraint(equalTo: topAnchor),
             stackView.bottomAnchor.constraint(equalTo: bottomAnchor),
             stackView.leadingAnchor.constraint(equalTo: leadingAnchor),
             stackView.trailingAnchor.constraint(equalTo: trailingAnchor),
 
-            iconImageView.widthAnchor.constraint(equalToConstant: sizeToken.iconSize),
-            iconImageView.heightAnchor.constraint(equalToConstant: sizeToken.iconSize)
+            iconImageView.widthAnchor.constraint(equalToConstant: size.iconSize),
+            iconImageView.heightAnchor.constraint(equalToConstant: size.iconSize)
         ])
     }
 
     // MARK: - Apply
 
     private func updateAppearance() {
-        let sizeToken = SizeToken(size: size)
-        let colorToken = ColorToken(variant: variant, style: style)
+        let colorToken = MDSTagColorToken<UIColor>(variant: variant, style: style)
 
         stackView.layoutMargins = UIEdgeInsets(
-            top: sizeToken.verticalPadding,
-            left: sizeToken.horizontalPadding,
-            bottom: sizeToken.verticalPadding,
-            right: sizeToken.horizontalPadding
+            top: size.verticalPadding,
+            left: size.horizontalPadding,
+            bottom: size.verticalPadding,
+            right: size.horizontalPadding
         )
-        stackView.spacing = sizeToken.gap
+        stackView.spacing = size.iconGap
 
-        layer.cornerRadius = shape == .pill ? sizeToken.height / 2 : BaseRadius.Base.r4
+        layer.cornerRadius = shape == .pill ? size.height / 2 : BaseRadius.Base.r4
         layer.masksToBounds = true
 
         backgroundColor = colorToken.background
-        updateLabel(font: sizeToken.font, foreground: colorToken.foreground)
+        updateLabel(font: size.typography, foreground: colorToken.foreground)
 
         iconImageView.setIcon(icon, tintColor: colorToken.foreground)
     }
@@ -127,72 +126,8 @@ public final class MDSTag: UIView {
     private func updateLabel(font: MDSFont? = nil, foreground: UIColor? = nil) {
         label.text = text
         label.setTypography(
-            font ?? SizeToken(size: size).font,
-            textColor: foreground ?? ColorToken(variant: variant, style: style).foreground
+            font ?? size.typography,
+            textColor: foreground ?? MDSTagColorToken<UIColor>(variant: variant, style: style).foreground
         )
-    }
-}
-
-// MARK: - Size Token
-
-private extension MDSTag {
-
-    struct SizeToken {
-        let height: CGFloat
-        let horizontalPadding: CGFloat
-        let verticalPadding: CGFloat
-        let iconSize: CGFloat
-        let gap: CGFloat
-        let font: MDSFont
-
-        init(size: MDSTag.Size) {
-            horizontalPadding = BaseSpacing.Base.s8
-            verticalPadding = BaseSpacing.Base.s4
-            gap = BaseSpacing.Base.s4
-
-            switch size {
-            case .small:
-                height = 24
-                iconSize = 12
-                font = Typography.label4
-            case .medium:
-                height = 26
-                iconSize = 14
-                font = Typography.label3
-            }
-        }
-    }
-}
-
-// MARK: - Color Token
-
-private extension MDSTag {
-
-    struct ColorToken {
-        let background: UIColor
-        let foreground: UIColor
-
-        init(variant: MDSTag.Variant, style: MDSTag.Style) {
-            switch (variant, style) {
-            case (.default, .solid):
-                background = SemanticColor.Bg.Neutral.subtle
-                foreground = SemanticColor.Fg.Neutral.bold
-            case (.default, .subtle):
-                background = SemanticColor.Bg.Neutral.subtle
-                foreground = SemanticColor.Fg.Neutral.subtle
-            case (.primary, .solid):
-                background = SemanticColor.Bg.Brand.default
-                foreground = SemanticColor.Fg.Neutral.inverse
-            case (.primary, .subtle):
-                background = SemanticColor.Bg.Brand.ghost
-                foreground = SemanticColor.Fg.Brand.default
-            case (.secondary, .solid):
-                background = SemanticColor.Bg.Secondary.default
-                foreground = SemanticColor.Fg.Neutral.bold
-            case (.secondary, .subtle):
-                background = SemanticColor.Bg.Secondary.subtle
-                foreground = SemanticColor.Fg.Secondary.default
-            }
-        }
     }
 }
