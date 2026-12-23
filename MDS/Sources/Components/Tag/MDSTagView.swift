@@ -9,12 +9,12 @@ import SwiftUI
 
 public struct MDSTagView: View {
     
-    let label: String
-    let size: MDSTagSize
-    let shape: MDSTagShape
-    let variant: MDSTagVariant
-    let style: MDSTagStyle
-    let icon: MDSIcon?
+    private let label: String
+    private let size: MDSTagSize
+    private let shape: MDSTagShape
+    private let variant: MDSTagVariant
+    private let style: MDSTagStyle
+    private let icon: MDSIcon?
     
     private var colorToken: MDSTagColorToken<Color> {
         MDSTagColorToken(
@@ -40,49 +40,31 @@ public struct MDSTagView: View {
     }
 
     public var body: some View {
-        TagView(
-            label: label,
-            size: size,
-            shape: shape,
-            icon: icon,
-            colorToken: colorToken
-        )
+        HStack(spacing: size.iconGap) {
+            if let icon { iconView(icon) }
+            Text(label)
+                .typography(size.typography)
+                .lineLimit(1)
+        }
+        .foregroundStyle(colorToken.foreground)
+        .padding(.vertical, size.verticalPadding)
+        .padding(.horizontal, size.horizontalPadding)
+        .background(backgroundShape.fill(colorToken.background))
     }
 }
 
 extension MDSTagView {
-    private struct TagView: View {
-        let label: String
-        let size: MDSTagSize
-        let shape: MDSTagShape
-        let icon: MDSIcon?
-        let colorToken: MDSTagColorToken<Color>
-
-        var body: some View {
-            HStack(spacing: size.iconGap) {
-                if let icon { iconView(icon) }
-                Text(label)
-                    .typography(size.typography)
-                    .lineLimit(1)
-            }
-            .foregroundStyle(colorToken.foreground)
-            .padding(.vertical, size.verticalPadding)
-            .padding(.horizontal, size.horizontalPadding)
-            .background(backgroundShape.fill(colorToken.background))
-        }
-
-        private func iconView(_ icon: MDSIcon) -> some View {
-            Image(uiImage: icon.image)
-                .renderingMode(.template)
-                .resizable()
-                .frame(width: size.iconSize, height: size.iconSize)
-        }
-        
-        private var backgroundShape: AnyShape {
-            switch shape {
-            case .rect: AnyShape(RoundedRectangle(cornerRadius: BaseRadius.Base.r4))
-            case .pill: AnyShape(Capsule())
-            }
+    private func iconView(_ icon: MDSIcon) -> some View {
+        Image(uiImage: icon.image)
+            .renderingMode(.template)
+            .resizable()
+            .frame(width: size.iconSize, height: size.iconSize)
+    }
+    
+    private var backgroundShape: AnyShape {
+        switch shape {
+        case .rect: AnyShape(RoundedRectangle(cornerRadius: BaseRadius.Base.r4))
+        case .pill: AnyShape(Capsule())
         }
     }
 }
