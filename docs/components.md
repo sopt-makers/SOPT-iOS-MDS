@@ -205,7 +205,7 @@ search.onSearchTapped = { keyword in /* ... */ }
 let avatar = MDSAvatar(size: .s48, variant: .ghost, image: profileImage, hasStroke: true)
 ```
 
-- `size: CGFloat` 직접 입력 방식(`MDSAvatar(size: 44)`)과 `MDSAvatar.Variant`는 deprecated이며 다음 메이저 버전에서 제거됩니다.
+- `size: CGFloat` 직접 입력 방식(`MDSAvatar(size: 44)`)은 deprecated이며 다음 메이저 버전에서 제거됩니다.
 - `size: MDSAvatarSize` — `.s24` / `.s32` / `.s48` / `.s56` / `.s72` / `.s80` / `.s120` / `.s180` (단위: pt, stroke 두께는 사이즈별로 고정)
 - `variant`: `.ghost` / `.subtle` — `image`가 `nil`일 때 보이는 fallback 배경
 - `image: UIImage?` — `nil`이면 기본 사용자 아이콘 표시
