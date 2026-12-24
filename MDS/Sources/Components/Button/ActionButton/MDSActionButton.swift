@@ -39,8 +39,8 @@ public final class MDSActionButton: UIControl {
         didSet { updateAppearance() }
     }
 
-    private let variant: Variant
-    private let size: Size
+    private let variant: MDSActionButtonVariant
+    private let size: MDSActionButtonSize
 
     // MARK: - Subviews
 
@@ -77,8 +77,8 @@ public final class MDSActionButton: UIControl {
     // MARK: - Init
 
     public init(
-        variant: Variant = .primary,
-        size: Size = .large,
+        variant: MDSActionButtonVariant = .primary,
+        size: MDSActionButtonSize = .large,
         title: String? = nil,
         prefixIcon: MDSIcon? = nil,
         prefixIconTint: MDSIcon.Tint = .automatic,
@@ -113,8 +113,7 @@ public final class MDSActionButton: UIControl {
     }
 
     private func setupHierarchy() {
-        let sizeToken = SizeToken(size: size)
-        contentStackView.spacing = sizeToken.iconGap
+        contentStackView.spacing = size.iconGap
         contentStackView.addArrangedSubview(prefixImageView)
         contentStackView.addArrangedSubview(titleLabel)
         contentStackView.addArrangedSubview(suffixImageView)
@@ -122,23 +121,21 @@ public final class MDSActionButton: UIControl {
     }
 
     private func setupLayout() {
-        let sizeToken = SizeToken(size: size)
-        let insets = sizeToken.contentInsets
-        let iconSize = sizeToken.iconSize
+        let iconSize = size.iconSize
 
-        layer.cornerRadius = sizeToken.cornerRadius
+        layer.cornerRadius = size.cornerRadius
         layer.masksToBounds = true
 
         titleLabel.setContentHuggingPriority(.required, for: .horizontal)
 
         NSLayoutConstraint.activate([
-            heightAnchor.constraint(equalToConstant: sizeToken.height),
+            heightAnchor.constraint(equalToConstant: size.height),
 
-            contentStackView.topAnchor.constraint(equalTo: topAnchor, constant: insets.top),
-            contentStackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -insets.bottom),
+            contentStackView.topAnchor.constraint(equalTo: topAnchor, constant: size.verticalPadding),
+            contentStackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -size.verticalPadding),
             contentStackView.centerXAnchor.constraint(equalTo: centerXAnchor),
-            contentStackView.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: insets.leading),
-            contentStackView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -insets.trailing),
+            contentStackView.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: size.horizontalPadding),
+            contentStackView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -size.horizontalPadding),
 
             prefixImageView.widthAnchor.constraint(equalToConstant: iconSize),
             prefixImageView.heightAnchor.constraint(equalToConstant: iconSize),
@@ -147,8 +144,8 @@ public final class MDSActionButton: UIControl {
         ])
 
         [
-            contentStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: insets.leading),
-            contentStackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -insets.trailing),
+            contentStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: size.horizontalPadding),
+            contentStackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -size.horizontalPadding),
         ].forEach {
             $0.priority = .defaultHigh
             $0.isActive = true
@@ -158,97 +155,14 @@ public final class MDSActionButton: UIControl {
     // MARK: - Appearance
 
     private func updateAppearance() {
-        let colorToken = ColorToken(variant: variant, isHighlighted: isHighlighted, isEnabled: isEnabled)
-        let sizeToken = SizeToken(size: size)
+        let color = MDSActionButtonColor<UIColor>(variant: variant, isHighlighted: isHighlighted, isEnabled: isEnabled)
 
-        backgroundColor = colorToken.background
+        backgroundColor = color.background
 
         titleLabel.text = title ?? ""
-        titleLabel.setTypography(sizeToken.typography, textColor: colorToken.foreground)
+        titleLabel.setTypography(size.typography, textColor: color.foreground)
 
-        prefixImageView.setIcon(prefixIcon, tint: prefixIconTint, tintColor: colorToken.foreground)
-        suffixImageView.setIcon(suffixIcon, tint: suffixIconTint, tintColor: colorToken.foreground)
-    }
-}
-
-// MARK: - Size Token
-
-private extension MDSActionButton {
-
-    struct SizeToken {
-        let height: CGFloat
-        let cornerRadius: CGFloat
-        let contentInsets: NSDirectionalEdgeInsets
-        let iconGap: CGFloat
-        let iconSize: CGFloat
-        let typography: MDSFont
-
-        init(size: MDSActionButton.Size) {
-            switch size {
-            case .xsmall:
-                height = 32
-                cornerRadius = BaseRadius.Base.r16
-                contentInsets = NSDirectionalEdgeInsets(top: BaseSpacing.Base.s8, leading: BaseSpacing.Base.s12, bottom: BaseSpacing.Base.s8, trailing: BaseSpacing.Base.s12)
-                iconGap = BaseSpacing.Base.s2
-                iconSize = 16
-                typography = Typography.label4
-            case .small:
-                height = 38
-                cornerRadius = BaseRadius.Base.r8
-                contentInsets = NSDirectionalEdgeInsets(top: BaseSpacing.Base.s10, leading: BaseSpacing.Base.s12, bottom: BaseSpacing.Base.s10, trailing: BaseSpacing.Base.s12)
-                iconGap = BaseSpacing.Base.s4
-                iconSize = 16
-                typography = Typography.label3
-            case .medium:
-                height = 46
-                cornerRadius = BaseRadius.Base.r10
-                contentInsets = NSDirectionalEdgeInsets(top: BaseSpacing.Base.s12, leading: BaseSpacing.Base.s16, bottom: BaseSpacing.Base.s12, trailing: BaseSpacing.Base.s16)
-                iconGap = BaseSpacing.Base.s4
-                iconSize = 20
-                typography = Typography.label2
-            case .large:
-                height = 56
-                cornerRadius = BaseRadius.Base.r12
-                contentInsets = NSDirectionalEdgeInsets(top: BaseSpacing.Base.s14, leading: BaseSpacing.Base.s20, bottom: BaseSpacing.Base.s14, trailing: BaseSpacing.Base.s20)
-                iconGap = BaseSpacing.Base.s4
-                iconSize = 24
-                typography = Typography.label1
-            }
-        }
-    }
-}
-
-// MARK: - Color Token
-
-private extension MDSActionButton {
-
-    struct ColorToken {
-        let background: UIColor
-        let foreground: UIColor
-
-        init(variant: MDSActionButton.Variant, isHighlighted: Bool, isEnabled: Bool) {
-            guard isEnabled else {
-                background = SemanticColor.Bg.Neutral.Default.disabled
-                foreground = SemanticColor.Fg.Neutral.Default.disabled
-                return
-            }
-            switch variant {
-            case .primary:
-                background = isHighlighted
-                    ? SemanticColor.Bg.Neutral.Inverse.pressed
-                    : SemanticColor.Bg.Neutral.inverse
-                foreground = SemanticColor.Fg.Neutral.inverse
-            case .secondary:
-                background = isHighlighted
-                    ? SemanticColor.Bg.Neutral.Subtle.pressed
-                    : SemanticColor.Bg.Neutral.subtle
-                foreground = SemanticColor.Fg.Neutral.bold
-            case .danger:
-                background = isHighlighted
-                    ? SemanticColor.Bg.Danger.Default.pressed
-                    : SemanticColor.Bg.Danger.default
-                foreground = SemanticColor.Fg.Neutral.bold
-            }
-        }
+        prefixImageView.setIcon(prefixIcon, tint: prefixIconTint, tintColor: color.foreground)
+        suffixImageView.setIcon(suffixIcon, tint: suffixIconTint, tintColor: color.foreground)
     }
 }
