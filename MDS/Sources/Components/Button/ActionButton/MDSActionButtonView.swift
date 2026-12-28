@@ -6,32 +6,23 @@
 import SwiftUI
 
 public struct MDSActionButtonView: View {
-    
-    @Environment(\.isEnabled) private var isEnabled
-    @Environment(\.isFocused) private var isFocused
-    
+
     private let variant: MDSActionButtonVariant
     private let size: MDSActionButtonSize
     private let title: String?
     private let action: () -> Void
-    
     private let prefixIcon: MDSIcon?
-    private let prefixIconTint: MDSIcon.Tint = .automatic
-    
+    private let prefixIconTint: MDSIcon.Tint
     private let suffixIcon: MDSIcon?
-    private let suffixIconTint: MDSIcon.Tint = .automatic
-    
-    private var color: MDSActionButtonColor<Color> {
-        .init(variant: self.variant,
-              isFocused: self.isFocused,
-              isEnabled: self.isEnabled)
-    }
-    
+    private let suffixIconTint: MDSIcon.Tint
+
     public init(variant: MDSActionButtonVariant,
                 size: MDSActionButtonSize,
                 title: String?,
-                prefixIcon: MDSIcon?,
-                suffixIcon: MDSIcon?,
+                prefixIcon: MDSIcon? = nil,
+                prefixIconTint: MDSIcon.Tint = .automatic,
+                suffixIcon: MDSIcon? = nil,
+                suffixIconTint: MDSIcon.Tint = .automatic,
                 action: @escaping () -> Void
     ) {
         self.variant = variant
@@ -39,66 +30,130 @@ public struct MDSActionButtonView: View {
         self.title = title
         self.action = action
         self.prefixIcon = prefixIcon
+        self.prefixIconTint = prefixIconTint
         self.suffixIcon = suffixIcon
+        self.suffixIconTint = suffixIconTint
     }
-    
+
     public var body: some View {
-        Button {
-            self.action()
-        } label: {
+        Button(action: action) {
             HStack(alignment: .center, spacing: size.iconGap) {
-                if let prefixIcon {
-                    Image(uiImage: prefixIcon.image)
-                        .renderingMode(.template)
-                        .scaledToFit()
-                        .foregroundStyle(color.foreground)
-                        .frame(width: size.iconSize, height: size.iconSize)
-                }
-                
+                if let prefixIcon { iconView(prefixIcon, tint: prefixIconTint) }
+
                 if let title {
                     Text(title)
                         .typography(size.typography)
-                        .foregroundStyle(color.foreground)
+                        .lineLimit(1)
                 }
-                
-                if let suffixIcon {
-                    Image(uiImage: suffixIcon.image)
-                        .renderingMode(.template)
-                        .scaledToFit()
-                        .foregroundStyle(color.foreground)
-                        .frame(width: size.iconSize, height: size.iconSize)
-                }
+
+                if let suffixIcon { iconView(suffixIcon, tint: suffixIconTint) }
             }
-            .padding(EdgeInsets(top: size.verticalPadding,
-                                leading: size.horizontalPadding,
-                                bottom: size.verticalPadding,
-                                trailing: size.horizontalPadding))
-            .frame(height: size.height)
-            .clipShape(RoundedRectangle(cornerRadius: size.cornerRadius,
-                                        style: .circular))
-            .background(RoundedRectangle(cornerRadius: size.cornerRadius)
-                .fill(color.background)
-            )
         }
+        .buttonStyle(MDSActionButtonStyle(variant: variant, size: size))
+    }
+
+    private func iconView(_ icon: MDSIcon, tint: MDSIcon.Tint) -> some View {
+        Image(uiImage: icon.image)
+            .renderingMode(tint == .original ? .original : .template)
+            .resizable()
+            .frame(width: size.iconSize, height: size.iconSize)
     }
 }
 
-#Preview {
-    var action = { print("AAA") }
-    HStack {
-        MDSActionButtonView(variant: .primary,
-                            size: .medium,
-                            title: "Button",
-                            prefixIcon:  MDSIcon.plusOutlined,
-                            suffixIcon: MDSIcon.chevronRightOutlined,
-                            action: action)
+extension MDSActionButtonView {
+    private struct MDSActionButtonStyle: ButtonStyle {
+        @Environment(\.isEnabled) private var isEnabled
+        let variant: MDSActionButtonVariant
+        let size: MDSActionButtonSize
         
-        MDSActionButtonView(variant: .primary,
-                            size: .medium,
-                            title: "Button",
-                            prefixIcon:  MDSIcon.plusOutlined,
-                            suffixIcon: MDSIcon.chevronRightOutlined,
-                            action: action)
+        func makeBody(configuration: Configuration) -> some View {
+            let color = MDSActionButtonColor<Color>(variant: variant,
+                                                    isHighlighted: configuration.isPressed,
+                                                    isEnabled: isEnabled)
+            
+            configuration.label
+                .foregroundStyle(color.foreground)
+                .padding(.vertical, size.verticalPadding)
+                .padding(.horizontal, size.horizontalPadding)
+                .frame(height: size.height)
+                .contentShape(RoundedRectangle(cornerRadius: size.cornerRadius))
+                .background(
+                    RoundedRectangle(cornerRadius: size.cornerRadius)
+                        .fill(color.background)
+                )
+        }
+    }
+
+}
+
+#Preview {
+    let action = { print("AAA") }
+    VStack {
+        HStack {
+            MDSActionButtonView(variant: .primary,
+                                size: .medium,
+                                title: "Button",
+                                prefixIcon:  MDSIcon.plusOutlined,
+                                suffixIcon: MDSIcon.chevronRightOutlined,
+                                action: action)
+            
+            MDSActionButtonView(variant: .primary,
+                                size: .medium,
+                                title: "Button",
+                                prefixIcon:  MDSIcon.plusOutlined,
+                                suffixIcon: MDSIcon.chevronRightOutlined,
+                                action: action)
+        }
+        
+        HStack {
+            MDSActionButtonView(variant: .secondary,
+                                size: .medium,
+                                title: "Button",
+                                prefixIcon:  MDSIcon.plusOutlined,
+                                suffixIcon: MDSIcon.chevronRightOutlined,
+                                action: action)
+            
+            MDSActionButtonView(variant: .secondary,
+                                size: .medium,
+                                title: "Button",
+                                prefixIcon:  MDSIcon.plusOutlined,
+                                suffixIcon: MDSIcon.chevronRightOutlined,
+                                action: action)
+        }
+        
+        HStack {
+            MDSActionButtonView(variant: .danger,
+                                size: .medium,
+                                title: "Button",
+                                prefixIcon:  MDSIcon.plusOutlined,
+                                suffixIcon: MDSIcon.chevronRightOutlined,
+                                action: action)
+            
+            MDSActionButtonView(variant: .danger,
+                                size: .medium,
+                                title: "Button",
+                                prefixIcon:  MDSIcon.plusOutlined,
+                                suffixIcon: MDSIcon.chevronRightOutlined,
+                                action: action)
+        }
+        
+        HStack {
+            MDSActionButtonView(variant: .danger,
+                                size: .medium,
+                                title: "Button",
+                                prefixIcon:  MDSIcon.plusOutlined,
+                                suffixIcon: MDSIcon.chevronRightOutlined,
+                                action: action)
+            .disabled(true)
+            
+            MDSActionButtonView(variant: .danger,
+                                size: .medium,
+                                title: "Button",
+                                prefixIcon:  MDSIcon.plusOutlined,
+                                suffixIcon: MDSIcon.chevronRightOutlined,
+                                action: action)
+            .disabled(true)
+        }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .background(MDSSemanticColor.Bg.Neutral.default)

@@ -114,7 +114,7 @@ extension MDSActionButtonColor where C == UIColor {
 }
 
 extension MDSActionButtonColor where C == Color {
-    init(variant: MDSActionButtonVariant, isFocused: Bool, isEnabled: Bool) {
+    init(variant: MDSActionButtonVariant, isHighlighted: Bool, isEnabled: Bool) {
         guard isEnabled else {
             background = MDSSemanticColor.Bg.Neutral.Default.disabled
             foreground = MDSSemanticColor.Fg.Neutral.Default.disabled
@@ -122,17 +122,17 @@ extension MDSActionButtonColor where C == Color {
         }
         switch variant {
         case .primary:
-            background = isFocused
+            background = isHighlighted
                 ? MDSSemanticColor.Bg.Neutral.Inverse.pressed
                 : MDSSemanticColor.Bg.Neutral.inverse
             foreground = MDSSemanticColor.Fg.Neutral.inverse
         case .secondary:
-            background = isFocused
+            background = isHighlighted
                 ? MDSSemanticColor.Bg.Neutral.Subtle.pressed
                 : MDSSemanticColor.Bg.Neutral.subtle
             foreground = MDSSemanticColor.Fg.Neutral.bold
         case .danger:
-            background = isFocused
+            background = isHighlighted
                 ? MDSSemanticColor.Bg.Danger.Default.pressed
                 : MDSSemanticColor.Bg.Danger.default
             foreground = MDSSemanticColor.Fg.Neutral.bold
