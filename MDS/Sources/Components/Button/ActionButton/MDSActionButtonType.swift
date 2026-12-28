@@ -8,6 +8,11 @@
 import UIKit
 import SwiftUI
 
+public extension MDSActionButton {
+    typealias Variant = MDSActionButtonVariant
+    typealias Size = MDSActionButtonSize
+}
+
 public enum MDSActionButtonVariant {
     case primary
     case secondary
