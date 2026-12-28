@@ -15,6 +15,7 @@ public struct MDSActionButtonView: View {
     private let prefixIconTint: MDSIcon.Tint
     private let suffixIcon: MDSIcon?
     private let suffixIconTint: MDSIcon.Tint
+    private let isFullWidth: Bool
 
     public init(variant: MDSActionButtonVariant,
                 size: MDSActionButtonSize,
@@ -23,6 +24,7 @@ public struct MDSActionButtonView: View {
                 prefixIconTint: MDSIcon.Tint = .automatic,
                 suffixIcon: MDSIcon? = nil,
                 suffixIconTint: MDSIcon.Tint = .automatic,
+                isFullWidth: Bool = false,
                 action: @escaping () -> Void
     ) {
         self.variant = variant
@@ -33,6 +35,7 @@ public struct MDSActionButtonView: View {
         self.prefixIconTint = prefixIconTint
         self.suffixIcon = suffixIcon
         self.suffixIconTint = suffixIconTint
+        self.isFullWidth = isFullWidth
     }
 
     public var body: some View {
@@ -48,6 +51,7 @@ public struct MDSActionButtonView: View {
 
                 if let suffixIcon { iconView(suffixIcon, tint: suffixIconTint) }
             }
+            .frame(maxWidth: isFullWidth ? .infinity : nil)
         }
         .buttonStyle(MDSActionButtonStyle(variant: variant, size: size))
     }
