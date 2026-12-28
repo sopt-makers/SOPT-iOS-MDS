@@ -29,8 +29,8 @@ public final class MDSChip: UIControl {
         didSet { updateAppearance() }
     }
 
-    private let chipSize: Size
-    private let chipType: ChipType
+    private let chipSize: MDSChipSize
+    private let chipType: MDSChipVariant
 
     // MARK: - Subviews
 
@@ -67,8 +67,8 @@ public final class MDSChip: UIControl {
     // MARK: - Init
 
     public init(
-        size: Size = .medium,
-        type: ChipType = .outlined,
+        size: MDSChipSize = .medium,
+        type: MDSChipVariant = .outlined,
         prefixIcon: MDSIcon? = nil,
         suffixIcon: MDSIcon? = nil
     ) {
@@ -99,18 +99,19 @@ public final class MDSChip: UIControl {
     }
 
     private func setupLayout() {
-        let insets = chipSize.contentInsets
+        let vertical = chipSize.verticalPadding
+        let horizontal = chipSize.horizontalPadding
         let iconSize = chipSize.iconSize
         contentStackView.spacing = chipSize.iconGap
 
         titleLabel.setContentHuggingPriority(.required, for: .horizontal)
 
         NSLayoutConstraint.activate([
-            contentStackView.topAnchor.constraint(equalTo: topAnchor, constant: insets.top),
-            contentStackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -insets.bottom),
+            contentStackView.topAnchor.constraint(equalTo: topAnchor, constant: vertical),
+            contentStackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -vertical),
             contentStackView.centerXAnchor.constraint(equalTo: centerXAnchor),
-            contentStackView.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: insets.leading),
-            contentStackView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -insets.trailing),
+            contentStackView.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: horizontal),
+            contentStackView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -horizontal),
 
             prefixImageView.widthAnchor.constraint(equalToConstant: iconSize),
             prefixImageView.heightAnchor.constraint(equalToConstant: iconSize),
@@ -119,8 +120,8 @@ public final class MDSChip: UIControl {
         ])
 
         [
-            contentStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: insets.leading),
-            contentStackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -insets.trailing),
+            contentStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: horizontal),
+            contentStackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -horizontal),
         ].forEach {
             $0.priority = .defaultHigh
             $0.isActive = true
@@ -135,7 +136,7 @@ public final class MDSChip: UIControl {
     // MARK: - Appearance
 
     private func updateAppearance() {
-        let colorToken = ColorToken(type: chipType, isSelected: isSelected, isEnabled: isEnabled)
+        let colorToken = MDSChipColorToken<UIColor>(variant: chipType, isSelected: isSelected, isEnabled: isEnabled)
 
         layer.masksToBounds = true
         layer.borderWidth = colorToken.stroke == nil ? 0 : 1
@@ -147,36 +148,5 @@ public final class MDSChip: UIControl {
 
         prefixImageView.setIcon(prefixIcon, tintColor: colorToken.foreground)
         suffixImageView.setIcon(suffixIcon, tintColor: colorToken.foreground)
-    }
-}
-
-// MARK: - Color Token
-
-private extension MDSChip {
-
-    struct ColorToken {
-        let background: UIColor
-        let foreground: UIColor
-        let stroke: UIColor?
-
-        init(type: MDSChip.ChipType, isSelected: Bool, isEnabled: Bool) {
-            guard isEnabled else {
-                background = SemanticColor.Bg.Neutral.ghost
-                foreground = SemanticColor.Fg.Neutral.ghost
-                stroke = type == .outlined ? SemanticColor.Stroke.Neutral.Default.disabled : nil
-                return
-            }
-
-            switch type {
-            case .outlined:
-                background = isSelected ? SemanticColor.Bg.Neutral.subtle : SemanticColor.Bg.Neutral.ghost
-                foreground = isSelected ? SemanticColor.Fg.Neutral.bold : SemanticColor.Fg.Neutral.default
-                stroke = isSelected ? SemanticColor.Stroke.Neutral.inverse : SemanticColor.Stroke.Neutral.subtle
-            case .solid:
-                background = isSelected ? SemanticColor.Bg.Neutral.inverse : SemanticColor.Bg.Neutral.ghost
-                foreground = isSelected ? SemanticColor.Fg.Neutral.inverse : SemanticColor.Fg.Neutral.default
-                stroke = nil
-            }
-        }
     }
 }

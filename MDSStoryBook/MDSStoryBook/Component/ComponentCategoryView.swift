@@ -18,6 +18,7 @@ struct ComponentCategoryView: View {
             switch category {
             case .avatar: AvatarCatalogView()
             case .control: ControlCategoryView()
+            case .chip: ChipCatalogView()
             default: Text(category.rawValue)
             }
         }
