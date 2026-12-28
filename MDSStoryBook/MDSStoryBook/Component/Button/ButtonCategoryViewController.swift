@@ -9,14 +9,7 @@ import UIKit
 
 final class ButtonCategoryViewController: UIViewController {
 
-    private enum Category: String, CaseIterable {
-        case actionButton = "Action Button"
-        case reactionButton = "Reaction Button"
-        case floatingButton = "Floating Button"
-        case textButton = "Text Button"
-    }
-
-    private let categories = Category.allCases
+    private let categories = ButtonCategory.allCases
 
     private let tableView: UITableView = {
         let tableView = UITableView(frame: .zero, style: .insetGrouped)
@@ -66,13 +59,13 @@ extension ButtonCategoryViewController: UITableViewDataSource, UITableViewDelega
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         switch categories[indexPath.row] {
-        case .actionButton:
+        case .action:
             navigationController?.pushViewController(ActionButtonViewController(), animated: true)
-        case .reactionButton:
+        case .reaction:
             navigationController?.pushViewController(ReactionButtonViewController(), animated: true)
-        case .floatingButton:
+        case .floating:
             navigationController?.pushViewController(FloatingButtonViewController(), animated: true)
-        case .textButton:
+        case .text:
             navigationController?.pushViewController(TextButtonViewController(), animated: true)
         }
     }
