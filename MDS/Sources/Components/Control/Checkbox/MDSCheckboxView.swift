@@ -30,7 +30,9 @@ public struct MDSCheckboxView: View {
         } label: {
             HStack(spacing: size.padding) {
                 checkbox
-                TitleView(title: title, size: size, color: color)
+                TitleView(title: title,
+                          size: size,
+                          textColor: color.textColor)
             }
             .contentShape(Rectangle())
         }
@@ -40,7 +42,6 @@ public struct MDSCheckboxView: View {
 
 extension MDSCheckboxView {
     /// 체크박스 영역
-    @ViewBuilder
     private var checkbox: some View {
         RoundedRectangle(cornerRadius: BaseRadius.Base.r4)
             .fill(color.backgroundColor)
@@ -66,13 +67,14 @@ extension MDSCheckboxView {
     private struct TitleView: View {
         let title: String?
         let size: MDSCheckboxSize
-        let color: MDSCheckboxColor<Color>
+        let textColor: Color
         
         var body: some View {
             if let title {
                 Text(title)
                     .typography(size.font)
-                    .foregroundStyle(color.textColor)
+                    .foregroundStyle(textColor)
+                    .lineLimit(1)
             }
         }
     }
