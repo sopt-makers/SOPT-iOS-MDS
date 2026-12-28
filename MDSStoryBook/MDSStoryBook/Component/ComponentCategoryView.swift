@@ -19,6 +19,7 @@ struct ComponentCategoryView: View {
             case .avatar: AvatarCatalogView()
             case .control: ControlCategoryView()
             case .chip: ChipCatalogView()
+            case .button: ButtonCategoryView()
             case .tag: TagCatalogView()
             default: Text(category.rawValue)
             }
