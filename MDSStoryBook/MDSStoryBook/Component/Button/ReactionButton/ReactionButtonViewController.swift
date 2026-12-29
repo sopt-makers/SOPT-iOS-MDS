@@ -153,7 +153,7 @@ private extension ReactionButtonViewController {
         stateLabel.textColor = .secondaryLabel
 
         let card = UIView()
-        card.backgroundColor = SemanticColor.Bg.Dim.default
+        card.backgroundColor = SemanticColor.Bg.Neutral.ghost
         card.layer.cornerRadius = 12
 
         let buttonStack = UIStackView()
