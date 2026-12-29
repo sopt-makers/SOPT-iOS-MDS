@@ -25,7 +25,11 @@ public final class MDSReactionButton: UIControl {
         didSet { updateAppearance() }
     }
     
-    private let size: Size
+    private var color: MDSReactionButtonColor<UIColor> {
+        .init(isSelected: isSelected, isEnabled: isEnabled)
+    }
+    
+    private let size: MDSReactionButtonSize
     private let title: String
     private let icon: MDSIcon?
     private let iconTint: MDSIcon.Tint
@@ -72,7 +76,7 @@ public final class MDSReactionButton: UIControl {
     // MARK: - Init
     
     public init(
-        size: Size = .medium,
+        size: MDSReactionButtonSize = .medium,
         icon: MDSIcon? = nil,
         iconTint: MDSIcon.Tint = .automatic,
         trailingIcon: MDSIcon? = nil,
@@ -115,31 +119,25 @@ public final class MDSReactionButton: UIControl {
     }
     
     private func setupLayout() {
-        let sizeToken = SizeToken(size: size)
-        let insets = sizeToken.contentInsets
-        let iconSize = sizeToken.iconSize
-        
         titleLabel.setContentHuggingPriority(.required, for: .horizontal)
         titleLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
         countLabel.setContentHuggingPriority(.required, for: .horizontal)
         countLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
         
         NSLayoutConstraint.activate([
-            contentStackView.topAnchor.constraint(equalTo: topAnchor, constant: insets.top),
-            contentStackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -insets.bottom),
+            contentStackView.topAnchor.constraint(equalTo: topAnchor, constant: size.verticalPadding),
+            contentStackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -size.verticalPadding),
             contentStackView.centerXAnchor.constraint(equalTo: centerXAnchor),
-            contentStackView.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: insets.leading),
-            contentStackView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -insets.trailing),
 
-            leadingImageView.widthAnchor.constraint(equalToConstant: iconSize),
-            leadingImageView.heightAnchor.constraint(equalToConstant: iconSize),
-            trailingImageView.widthAnchor.constraint(equalToConstant: iconSize),
-            trailingImageView.heightAnchor.constraint(equalToConstant: iconSize),
+            leadingImageView.widthAnchor.constraint(equalToConstant: size.iconSize),
+            leadingImageView.heightAnchor.constraint(equalToConstant: size.iconSize),
+            trailingImageView.widthAnchor.constraint(equalToConstant: size.iconSize),
+            trailingImageView.heightAnchor.constraint(equalToConstant: size.iconSize),
         ])
 
         [
-            contentStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: insets.leading),
-            contentStackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -insets.trailing),
+            contentStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: size.horizontalPadding),
+            contentStackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -size.horizontalPadding),
         ].forEach {
             $0.priority = .defaultHigh
             $0.isActive = true
@@ -149,21 +147,18 @@ public final class MDSReactionButton: UIControl {
     // MARK: - Appearance
     
     private func updateAppearance() {
-        let sizeToken = SizeToken(size: size)
-        let colorToken = ColorToken(isSelected: isSelected, isEnabled: isEnabled)
-
-        contentStackView.spacing = sizeToken.itemGap
+        contentStackView.spacing = size.itemGap
         
-        leadingImageView.setIcon(icon, tint: iconTint, tintColor: colorToken.foreground)
-        trailingImageView.setIcon(trailingIcon, tint: trailingIconTint, tintColor: colorToken.foreground)
+        leadingImageView.setIcon(icon, tint: iconTint, tintColor: color.foreground)
+        trailingImageView.setIcon(trailingIcon, tint: trailingIconTint, tintColor: color.foreground)
 
         titleLabel.text = title
-        titleLabel.setTypography(sizeToken.typography, textColor: colorToken.foreground)
+        titleLabel.setTypography(size.typography, textColor: color.foreground)
 
         if let count {
             countLabel.isHidden = false
             countLabel.text = "\(count)"
-            countLabel.setTypography(sizeToken.typography, textColor: colorToken.foreground)
+            countLabel.setTypography(size.typography, textColor: color.foreground)
             accessibilityLabel = "\(title) \(count)"
         } else {
             countLabel.isHidden = true
@@ -171,88 +166,14 @@ public final class MDSReactionButton: UIControl {
         }
         
         if size != .xsmall {
-            layer.cornerRadius = sizeToken.height / 2
+            layer.cornerRadius = size.height / 2
             layer.masksToBounds = true
             layer.borderWidth = 1
-            layer.borderColor = colorToken.stroke.cgColor
-            backgroundColor = colorToken.background
+            layer.borderColor = color.stroke.cgColor
+            backgroundColor = color.background
         } else {
             layer.borderWidth = 0
             backgroundColor = .clear
-        }
-        
-        
-    }
-}
-
-// MARK: - Size Token
-
-private extension MDSReactionButton {
-    
-    struct SizeToken {
-        let height: CGFloat
-        let contentInsets: NSDirectionalEdgeInsets
-        let iconSize: CGFloat
-        let itemGap: CGFloat
-        let typography: MDSFont
-        
-        init(size: MDSReactionButton.Size) {
-            switch size {
-            case .xsmall:
-                height = 20
-                contentInsets = NSDirectionalEdgeInsets(top: BaseSpacing.Base.s2, leading: BaseSpacing.Base.s4, bottom: BaseSpacing.Base.s2, trailing: BaseSpacing.Base.s4)
-                iconSize = 16
-                itemGap = BaseSpacing.Base.s4
-                typography = Typography.label4
-            case .small:
-                height = 32
-                contentInsets = NSDirectionalEdgeInsets(top: BaseSpacing.Base.s8, leading: BaseSpacing.Base.s14, bottom: BaseSpacing.Base.s8, trailing: BaseSpacing.Base.s14)
-                iconSize = 16
-                itemGap = BaseSpacing.Base.s4
-                typography = Typography.label4
-            case .medium:
-                height = 38
-                contentInsets = NSDirectionalEdgeInsets(top: BaseSpacing.Base.s10, leading: BaseSpacing.Base.s16, bottom: BaseSpacing.Base.s10, trailing: BaseSpacing.Base.s16)
-                iconSize = 16
-                itemGap = BaseSpacing.Base.s4
-                typography = Typography.label3
-            case .large:
-                height = 54
-                contentInsets = NSDirectionalEdgeInsets(top: BaseSpacing.Base.s14, leading: BaseSpacing.Base.s24, bottom: BaseSpacing.Base.s14, trailing: BaseSpacing.Base.s24)
-                iconSize = 24
-                itemGap = 6
-                typography = Typography.label1
-            }
-        }
-    }
-}
-
-// MARK: - Color Token
-
-private extension MDSReactionButton {
-    
-    struct ColorToken {
-        let background: UIColor
-        let foreground: UIColor
-        let stroke: UIColor
-        
-        init(isSelected: Bool, isEnabled: Bool) {
-            guard isEnabled else {
-                background = SemanticColor.Bg.Neutral.Default.disabled
-                foreground = SemanticColor.Fg.Neutral.Default.disabled
-                stroke = SemanticColor.Stroke.Neutral.Default.disabled
-                return
-            }
-            
-            if isSelected {
-                background = .clear
-                foreground = SemanticColor.Fg.Neutral.bold
-                stroke = SemanticColor.Stroke.Neutral.default
-            } else {
-                background = .clear
-                foreground = SemanticColor.Fg.Neutral.default
-                stroke = SemanticColor.Stroke.Neutral.default
-            }
         }
     }
 }
