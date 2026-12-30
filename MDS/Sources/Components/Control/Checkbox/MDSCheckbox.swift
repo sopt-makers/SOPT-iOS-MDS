@@ -8,6 +8,8 @@
 import UIKit
 
 public final class MDSCheckbox: UIControl {
+    
+    public typealias Size = MDSCheckboxSize
 
     // MARK: - Properties
 
@@ -23,7 +25,7 @@ public final class MDSCheckbox: UIControl {
         didSet { setTitle(title: title) }
     }
 
-    private let checkboxSize: Size
+    private let size: Size
 
     // MARK: - UI Components
 
@@ -72,7 +74,7 @@ public final class MDSCheckbox: UIControl {
     // MARK: - Init
 
     public init(size: Size = .large, title: String? = nil) {
-        self.checkboxSize = size
+        self.size = size
         
         super.init(frame: .zero)
         
@@ -101,9 +103,7 @@ public final class MDSCheckbox: UIControl {
     }
 
     private func setupLayout() {
-        let sizeToken = SizeToken(size: checkboxSize)
-
-        contentStackView.spacing = sizeToken.padding
+        contentStackView.spacing = size.padding
 
         NSLayoutConstraint.activate([
             contentStackView.topAnchor.constraint(equalTo: topAnchor),
@@ -111,18 +111,18 @@ public final class MDSCheckbox: UIControl {
             contentStackView.leadingAnchor.constraint(equalTo: leadingAnchor),
             contentStackView.trailingAnchor.constraint(equalTo: trailingAnchor),
 
-            boxContainerView.widthAnchor.constraint(equalToConstant: sizeToken.containerSize),
-            boxContainerView.heightAnchor.constraint(equalToConstant: sizeToken.containerSize),
+            boxContainerView.widthAnchor.constraint(equalToConstant: size.containerSize),
+            boxContainerView.heightAnchor.constraint(equalToConstant: size.containerSize),
 
             boxView.centerXAnchor.constraint(equalTo: boxContainerView.centerXAnchor),
             boxView.centerYAnchor.constraint(equalTo: boxContainerView.centerYAnchor),
-            boxView.widthAnchor.constraint(equalToConstant: sizeToken.boxSize),
-            boxView.heightAnchor.constraint(equalToConstant: sizeToken.boxSize),
+            boxView.widthAnchor.constraint(equalToConstant: size.boxSize),
+            boxView.heightAnchor.constraint(equalToConstant: size.boxSize),
 
             checkImageView.centerXAnchor.constraint(equalTo: boxView.centerXAnchor),
             checkImageView.centerYAnchor.constraint(equalTo: boxView.centerYAnchor),
-            checkImageView.widthAnchor.constraint(equalToConstant: sizeToken.iconSize),
-            checkImageView.heightAnchor.constraint(equalToConstant: sizeToken.iconSize),
+            checkImageView.widthAnchor.constraint(equalToConstant: size.iconSize),
+            checkImageView.heightAnchor.constraint(equalToConstant: size.iconSize),
         ])
     }
     
@@ -130,7 +130,7 @@ public final class MDSCheckbox: UIControl {
         if let title {
             self.titleLabel.isHidden = false
             self.titleLabel.text = title
-            self.titleLabel.setTypography(SizeToken(size: checkboxSize).font)
+            self.titleLabel.setTypography(size.font)
         } else {
             self.titleLabel.isHidden = true
         }
@@ -148,81 +148,13 @@ public final class MDSCheckbox: UIControl {
     // MARK: - Appearance
 
     private func updateAppearance() {
-        let colorToken = ColorToken(isEnabled: isEnabled, isSelected: isSelected)
+        let colorToken = MDSCheckboxColor<UIColor>(isEnabled: isEnabled, isSelected: isSelected)
         
         boxView.backgroundColor = colorToken.backgroundColor
         boxView.layer.borderColor = colorToken.borderColor.cgColor
         checkImageView.tintColor = colorToken.iconColor
         checkImageView.isHidden = !isSelected
 
-        titleLabel.setTypography(SizeToken(size: checkboxSize).font, textColor: colorToken.textColor)
-    }
-}
-
-// MARK: - Size Token
-
-/// `MDSCheckboxMenuItem`이 체크박스 크기를 사용하도록 internal로 관리
-extension MDSCheckbox {
-    struct SizeToken {
-        let iconSize: CGFloat
-        let boxSize: CGFloat
-        /// 박스를 감싸는 바깥 영역(레이아웃 + 터치 영역) 크기
-        let containerSize: CGFloat
-        let font: MDSFont
-        /// 바깥 영역과 제목 사이 가로 간격
-        let padding: CGFloat
-
-        init(size: Size) {
-            switch size {
-            case .small:
-                iconSize = 12
-                boxSize = 16
-                containerSize = 20
-                font = Typography.label3
-                padding = BaseSpacing.Base.s4
-            case .large:
-                iconSize = 14
-                boxSize = 20
-                containerSize = 24
-                font = Typography.label2
-                padding = BaseSpacing.Base.s8
-            }
-        }
-    }
-}
-
-// MARK: - Color Token
-
-private extension MDSCheckbox {
-    struct ColorToken {
-        let backgroundColor: UIColor
-        let borderColor: UIColor
-        let iconColor: UIColor
-        let textColor: UIColor
-
-        init(isEnabled: Bool, isSelected: Bool) {
-            switch (isEnabled, isSelected) {
-            case (true, true):
-                backgroundColor = SemanticColor.Fg.Secondary.default
-                borderColor = .clear
-                iconColor = SemanticColor.Fg.Neutral.bold
-                textColor = SemanticColor.Fg.Neutral.bold
-            case (true, false):
-                backgroundColor = .clear
-                borderColor = SemanticColor.Stroke.Neutral.default
-                iconColor = .clear
-                textColor = SemanticColor.Fg.Neutral.bold
-            case (false, true):
-                backgroundColor = SemanticColor.Fg.Neutral.Ghost.disabled
-                borderColor = .clear
-                iconColor = SemanticColor.Fg.Neutral.ghost
-                textColor = SemanticColor.Fg.Neutral.Default.disabled
-            case (false, false):
-                backgroundColor = .clear
-                borderColor = SemanticColor.Stroke.Neutral.Default.disabled
-                iconColor = .clear
-                textColor = SemanticColor.Fg.Neutral.Default.disabled
-            }
-        }
+        titleLabel.setTypography(size.font, textColor: colorToken.textColor)
     }
 }
