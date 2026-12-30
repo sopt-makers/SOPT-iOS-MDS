@@ -49,7 +49,6 @@ public struct MDSChipView: View {
         if let action {
             Button(action: action) { chip }
                 .buttonStyle(MDSNoEffectButtonStyle())
-                .accessibilityAddTraits(isSelected ? .isSelected : [])
         } else {
             chip
         }
