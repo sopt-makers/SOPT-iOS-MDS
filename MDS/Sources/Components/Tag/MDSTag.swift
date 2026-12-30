@@ -30,6 +30,10 @@ public final class MDSTag: UIView {
     private let size: Size
     private let shape: Shape
 
+    private var colorToken: MDSTagColorToken<UIColor> {
+        MDSTagColorToken(variant: variant, style: style)
+    }
+
     // MARK: - Private Views
 
     private let stackView: UIStackView = {
@@ -104,8 +108,6 @@ public final class MDSTag: UIView {
     // MARK: - Apply
 
     private func updateAppearance() {
-        let colorToken = MDSTagColorToken<UIColor>(variant: variant, style: style)
-
         stackView.layoutMargins = UIEdgeInsets(
             top: size.verticalPadding,
             left: size.horizontalPadding,
@@ -118,16 +120,13 @@ public final class MDSTag: UIView {
         layer.masksToBounds = true
 
         backgroundColor = colorToken.background
-        updateLabel(font: size.typography, foreground: colorToken.foreground)
+        updateLabel()
 
         iconImageView.setIcon(icon, tintColor: colorToken.foreground)
     }
 
-    private func updateLabel(font: MDSFont? = nil, foreground: UIColor? = nil) {
+    private func updateLabel() {
         label.text = text
-        label.setTypography(
-            font ?? size.typography,
-            textColor: foreground ?? MDSTagColorToken<UIColor>(variant: variant, style: style).foreground
-        )
+        label.setTypography(size.typography, textColor: colorToken.foreground)
     }
 }
