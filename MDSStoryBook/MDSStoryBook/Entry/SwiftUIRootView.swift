@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import MDS
 
 enum HomeRoute: Hashable {
     case token
@@ -13,6 +14,8 @@ enum HomeRoute: Hashable {
 }
 
 struct SwiftUIRootView: View {
+    @State private var snackBar = MDSSnackBarCenter()
+    
     var body: some View {
         NavigationStack {
             HomeView()
@@ -23,5 +26,7 @@ struct SwiftUIRootView: View {
                     }
                 }
         }
+        .mdsSnackBar(center: snackBar)
+        .environment(snackBar)
     }
 }

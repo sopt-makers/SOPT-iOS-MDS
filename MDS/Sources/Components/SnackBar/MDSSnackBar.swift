@@ -22,6 +22,10 @@ public final class MDSSnackBar: UIView {
 
     public var onButtonTap: (() -> Void)?
 
+    private var color: MDSSnackBarColor<UIColor> {
+        .init(style: style)
+    }
+
     private var dismissWorkItem: DispatchWorkItem?
     private var isDismissing = false
 
@@ -31,13 +35,12 @@ public final class MDSSnackBar: UIView {
         view.alignment = .center
         view.isLayoutMarginsRelativeArrangement = true
         view.insetsLayoutMarginsFromSafeArea = false
-        view.layoutMargins = UIEdgeInsets(
-            top: 14,
-            left: 16,
-            bottom: 14,
-            right: 16
+        view.directionalLayoutMargins = NSDirectionalEdgeInsets(
+            top: BaseSpacing.Base.s14,
+            leading: BaseSpacing.Base.s16,
+            bottom: BaseSpacing.Base.s14,
+            trailing: BaseSpacing.Base.s16
         )
-        view.backgroundColor = SemanticColor.Bg.Neutral.inverse
         view.layer.cornerRadius = BaseRadius.Base.r14
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
@@ -65,11 +68,7 @@ public final class MDSSnackBar: UIView {
         return label
     }()
 
-    private let button: MDSTextButton = {
-        let button = MDSTextButton(variant: .emphasis, size: .medium, title: "")
-        button.titleColor = SemanticColor.Fg.Secondary.default
-        return button
-    }()
+    private let button = MDSTextButton(variant: .emphasis, size: .medium, title: "")
 
     public init(
         style: Style = .default,
@@ -121,13 +120,15 @@ extension MDSSnackBar {
 
     private func updateAppearance() {
         label.text = text
-        label.setTypography(Typography.label3, textColor: SemanticColor.Fg.Neutral.inverse)
+        label.setTypography(Typography.label3, textColor: color.text)
 
-        let token = IconToken(style: style)
-        iconImageView.setIcon(token.icon, tintColor: token.color)
+        iconImageView.setIcon(style.icon, tintColor: color.icon)
+
+        containerStackView.backgroundColor = color.background
 
         button.isHidden = buttonTitle == nil
         button.title = buttonTitle ?? ""
+        button.titleColor = color.button
     }
 
     @objc private func buttonTapped() {

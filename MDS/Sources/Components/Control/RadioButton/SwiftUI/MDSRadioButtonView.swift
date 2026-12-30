@@ -76,7 +76,6 @@ private struct TitleView: View {
     }
 }
 
-@available(iOS 17.0, *)
 #Preview {
     @Previewable @State var smallSelectedIndex = 0
     @Previewable @State var largeSelectedIndex = 0
