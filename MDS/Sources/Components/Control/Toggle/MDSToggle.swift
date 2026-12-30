@@ -27,6 +27,10 @@ public final class MDSToggle: UIControl {
     private let toggleSize: Size
     private var thumbLeadingConstraint: NSLayoutConstraint?
 
+    private var colorToken: MDSToggleColorToken<UIColor> {
+        MDSToggleColorToken(isEnabled: isEnabled, isOn: isOn)
+    }
+
     // MARK: - UI Components
 
     private let trackView: UIView = {
@@ -72,8 +76,6 @@ public final class MDSToggle: UIControl {
     }
 
     private func setupLayout() {
-        let sizeToken = SizeToken(size: toggleSize)
-        
         trackView.translatesAutoresizingMaskIntoConstraints = false
         thumbView.translatesAutoresizingMaskIntoConstraints = false
 
@@ -82,19 +84,19 @@ public final class MDSToggle: UIControl {
             trackView.bottomAnchor.constraint(equalTo: bottomAnchor),
             trackView.leadingAnchor.constraint(equalTo: leadingAnchor),
             trackView.trailingAnchor.constraint(equalTo: trailingAnchor),
-            trackView.widthAnchor.constraint(equalToConstant: sizeToken.width),
-            trackView.heightAnchor.constraint(equalToConstant: sizeToken.height),
+            trackView.widthAnchor.constraint(equalToConstant: toggleSize.width),
+            trackView.heightAnchor.constraint(equalToConstant: toggleSize.height),
 
             thumbView.centerYAnchor.constraint(equalTo: trackView.centerYAnchor),
-            thumbView.widthAnchor.constraint(equalToConstant: sizeToken.thumbSize),
-            thumbView.heightAnchor.constraint(equalToConstant: sizeToken.thumbSize)
+            thumbView.widthAnchor.constraint(equalToConstant: toggleSize.thumbSize),
+            thumbView.heightAnchor.constraint(equalToConstant: toggleSize.thumbSize)
         ])
         
-        thumbLeadingConstraint = thumbView.leadingAnchor.constraint(equalTo: trackView.leadingAnchor, constant: 2)
+        thumbLeadingConstraint = thumbView.leadingAnchor.constraint(equalTo: trackView.leadingAnchor, constant: toggleSize.thumbPadding)
         thumbLeadingConstraint?.isActive = true
 
-        trackView.layer.cornerRadius = sizeToken.height / 2
-        thumbView.layer.cornerRadius = sizeToken.thumbSize / 2
+        trackView.layer.cornerRadius = toggleSize.height / 2
+        thumbView.layer.cornerRadius = toggleSize.thumbSize / 2
     }
 
     private func setupAction() {
@@ -108,14 +110,12 @@ public final class MDSToggle: UIControl {
     // MARK: - Appearance
     
     private func updateColors() {
-        let colorToken = ColorToken(isEnabled: isEnabled, isSelected: isOn)
-        trackView.backgroundColor = colorToken.trackColor
-        thumbView.backgroundColor = colorToken.thumbColor
+        trackView.backgroundColor = colorToken.track
+        thumbView.backgroundColor = colorToken.thumb
     }
     
     private func updateThumbPosition(animated: Bool) {
-        let sizeToken = SizeToken(size: toggleSize)
-        let constant: CGFloat = isOn ? (sizeToken.width - sizeToken.thumbSize - BaseSpacing.Base.s2) : BaseSpacing.Base.s2
+        let constant = isOn ? (toggleSize.width - toggleSize.thumbSize - toggleSize.thumbPadding) : toggleSize.thumbPadding
 
         guard animated, window != nil else {
             thumbLeadingConstraint?.constant = constant
@@ -125,49 +125,6 @@ public final class MDSToggle: UIControl {
         UIView.animate(withDuration: 0.2) { [weak self] in
             self?.thumbLeadingConstraint?.constant = constant
             self?.trackView.layoutIfNeeded()
-        }
-    }
-}
-
-extension MDSToggle {
-    struct SizeToken {
-        let width: CGFloat
-        let height: CGFloat
-        let thumbSize: CGFloat
-        
-        init(size: Size) {
-            switch size {
-            case .small:
-                width = 26
-                height = 16
-                thumbSize = 12
-            case .large:
-                width = 36
-                height = 20
-                thumbSize = 16
-            }
-        }
-    }
-    
-    struct ColorToken {
-        let trackColor: UIColor
-        let thumbColor: UIColor
-        
-        init(isEnabled: Bool, isSelected: Bool) {
-            switch (isEnabled, isSelected) {
-            case (true, true):
-                trackColor = SemanticColor.Fg.Secondary.default
-                thumbColor = SemanticColor.Fg.Neutral.bold
-            case (true, false):
-                trackColor = SemanticColor.Fg.Neutral.ghost
-                thumbColor = SemanticColor.Fg.Neutral.bold
-            case (false, true):
-                trackColor = SemanticColor.Fg.Neutral.Ghost.disabled
-                thumbColor = SemanticColor.Fg.Neutral.Default.disabled
-            case (false, false):
-                trackColor = SemanticColor.Fg.Neutral.Ghost.disabled
-                thumbColor = SemanticColor.Fg.Neutral.Default.disabled
-            }
         }
     }
 }

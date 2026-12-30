@@ -46,6 +46,18 @@ public struct MDSChipView: View {
     }
 
     public var body: some View {
+        if let action {
+            Button(action: action) { chip }
+                .buttonStyle(MDSNoEffectButtonStyle())
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+        } else {
+            chip
+        }
+    }
+}
+
+extension MDSChipView {
+    private var chip: some View {
         ChipView(
             label: label,
             size: size,
@@ -53,14 +65,8 @@ public struct MDSChipView: View {
             suffixIcon: suffixIcon,
             colorToken: colorToken
         )
-        .onTapGesture {
-            guard isEnabled else { return }
-            action?()
-        }
     }
-}
 
-extension MDSChipView {
     private struct ChipView: View {
         let label: String
         let size: MDSChipSize
