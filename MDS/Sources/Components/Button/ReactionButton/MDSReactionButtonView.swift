@@ -47,13 +47,13 @@ public struct MDSReactionButtonView: View {
     public var body: some View {
         Button(action: action) {
             HStack(alignment: .center, spacing: size.itemGap) {
-                if let icon { iconView(icon.image, tint: iconTint) }
+                if let icon { icon.view(size: size.iconSize, tint: iconTint) }
                 
                 textView(title)
                 
                 if let count { textView("\(count)") }
                 
-                if let trailingIcon { iconView(trailingIcon.image, tint: trailingIconTint) }
+                if let trailingIcon { trailingIcon.view(size: size.iconSize, tint: trailingIconTint) }
             }
             .foregroundStyle(color.foreground)
             .padding(.horizontal, size.horizontalPadding)
@@ -71,14 +71,6 @@ public struct MDSReactionButtonView: View {
 }
 
 extension MDSReactionButtonView {
-    private func iconView(_ uiImage: UIImage, tint: MDSIcon.Tint) -> some View {
-        Image(uiImage: uiImage)
-            .renderingMode(tint == .original ? .original : .template)
-            .resizable()
-            .scaledToFit()
-            .frame(width: size.iconSize, height: size.iconSize)
-    }
-    
     private func textView(_ title: String) -> some View {
         Text(title)
             .typography(size.typography)

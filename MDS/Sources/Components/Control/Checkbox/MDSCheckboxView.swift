@@ -51,11 +51,7 @@ extension MDSCheckboxView {
             }
             .overlay {
                 if isSelected {
-                    Image(uiImage: MDSIcon.checkOutlined.image)
-                        .renderingMode(.template)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: size.iconSize, height: size.iconSize)
+                    MDSIcon.checkOutlined.view(size: size.iconSize)
                         .foregroundStyle(color.iconColor)
                 }
             }

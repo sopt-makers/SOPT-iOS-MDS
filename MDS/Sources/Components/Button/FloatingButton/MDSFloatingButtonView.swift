@@ -32,7 +32,7 @@ public struct MDSFloatingButtonView: View {
     public var body: some View {
         Button(action: action) {
             HStack(alignment: .center, spacing: size.iconGap) {
-                if let icon { iconView(icon, tint: iconTint) }
+                if let icon { icon.view(size: size.iconSize, tint: iconTint) }
 
                 if size == .extended, let title, !title.isEmpty {
                     Text(title)
@@ -46,14 +46,6 @@ public struct MDSFloatingButtonView: View {
 }
 
 extension MDSFloatingButtonView {
-    private func iconView(_ icon: MDSIcon, tint: MDSIcon.Tint) -> some View {
-        Image(uiImage: icon.image)
-            .renderingMode(tint == .original ? .original : .template)
-            .resizable()
-            .scaledToFit()
-            .frame(width: size.iconSize, height: size.iconSize)
-    }
-    
     private struct MDSFloatingButtonStyle: ButtonStyle {
         @Environment(\.isEnabled) private var isEnabled
         let size: MDSFloatingButtonSize

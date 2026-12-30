@@ -70,11 +70,11 @@ extension MDSChipView {
 
         var body: some View {
             HStack(spacing: size.iconGap) {
-                if let prefixIcon { iconView(prefixIcon) }
+                if let prefixIcon { prefixIcon.view(size: size.iconSize) }
                 Text(label)
                     .typography(size.typography)
                     .lineLimit(1)
-                if let suffixIcon { iconView(suffixIcon) }
+                if let suffixIcon { suffixIcon.view(size: size.iconSize) }
             }
             .foregroundStyle(colorToken.foreground)
             .padding(.vertical, size.verticalPadding)
@@ -85,13 +85,6 @@ extension MDSChipView {
                     Capsule().strokeBorder(stroke, lineWidth: 1)
                 }
             }
-        }
-
-        private func iconView(_ icon: MDSIcon) -> some View {
-            Image(uiImage: icon.image)
-                .renderingMode(.template)
-                .resizable()
-                .frame(width: size.iconSize, height: size.iconSize)
         }
     }
 }

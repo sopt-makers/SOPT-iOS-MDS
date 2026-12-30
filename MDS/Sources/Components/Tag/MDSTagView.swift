@@ -41,7 +41,7 @@ public struct MDSTagView: View {
 
     public var body: some View {
         HStack(spacing: size.iconGap) {
-            if let icon { iconView(icon) }
+            if let icon { icon.view(size: size.iconSize) }
             Text(label)
                 .typography(size.typography)
                 .lineLimit(1)
@@ -54,13 +54,6 @@ public struct MDSTagView: View {
 }
 
 extension MDSTagView {
-    private func iconView(_ icon: MDSIcon) -> some View {
-        Image(uiImage: icon.image)
-            .renderingMode(.template)
-            .resizable()
-            .frame(width: size.iconSize, height: size.iconSize)
-    }
-    
     private var backgroundShape: AnyShape {
         switch shape {
         case .rect: AnyShape(RoundedRectangle(cornerRadius: BaseRadius.Base.r4))
