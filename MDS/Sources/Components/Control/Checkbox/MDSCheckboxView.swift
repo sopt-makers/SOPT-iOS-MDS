@@ -89,7 +89,6 @@ private extension MDSCheckboxView {
     }
 }
 
-@available(iOS 17.0, *)
 #Preview {
     @Previewable @State var smallSelected = false
     @Previewable @State var largeSelected = true

@@ -92,7 +92,6 @@ extension MDSReactionButtonView {
     }
 }
 
-@available(iOS 17.0, *)
 #Preview {
     @Previewable @State var count = 12
     @Previewable @State var isSelected = false
