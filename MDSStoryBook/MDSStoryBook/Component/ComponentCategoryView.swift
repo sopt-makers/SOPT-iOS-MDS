@@ -17,10 +17,11 @@ struct ComponentCategoryView: View {
         .navigationDestination(for: ComponentCategory.self) { category in
             switch category {
             case .avatar: AvatarCatalogView()
-            case .control: ControlCategoryView()
             case .chip: ChipCatalogView()
-            case .button: ButtonCategoryView()
             case .tag: TagCatalogView()
+            case .button: ButtonCategoryView()
+            case .control: ControlCategoryView()
+            case .snackBar: SnackBarCatalogView()
             default: Text(category.rawValue)
             }
         }
