@@ -64,7 +64,7 @@ extension TagCatalogView {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(MDSSemanticColor.Bg.Dim.default,
+        .background(Color(uiColor: .systemGroupedBackground),
                     in: RoundedRectangle(cornerRadius: 12))
     }
 

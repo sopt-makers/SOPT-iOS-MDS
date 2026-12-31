@@ -36,7 +36,7 @@ public struct MDSCheckboxView: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(MDSCheckboxButtonStyle())
+        .buttonStyle(MDSNoEffectButtonStyle())
     }
 }
 
@@ -72,15 +72,6 @@ extension MDSCheckboxView {
                     .foregroundStyle(textColor)
                     .lineLimit(1)
             }
-        }
-    }
-}
-
-/// press했을 때 반투명해지는 효과를 제거
-private extension MDSCheckboxView {
-    struct MDSCheckboxButtonStyle: ButtonStyle {
-        func makeBody(configuration: Configuration) -> some View {
-            configuration.label
         }
     }
 }

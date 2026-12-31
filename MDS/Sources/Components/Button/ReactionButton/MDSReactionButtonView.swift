@@ -66,7 +66,7 @@ public struct MDSReactionButtonView: View {
                 if size != .xsmall { Capsule().strokeBorder(color.stroke, lineWidth: 1) }
             }
         }
-        .buttonStyle(MDSReactionButtonStyle())
+        .buttonStyle(MDSNoEffectButtonStyle())
     }
 }
 
@@ -75,12 +75,6 @@ extension MDSReactionButtonView {
         Text(title)
             .typography(size.typography)
             .lineLimit(1)
-    }
-    
-    private struct MDSReactionButtonStyle: ButtonStyle {
-        func makeBody(configuration: Configuration) -> some View {
-            configuration.label
-        }
     }
 }
 
