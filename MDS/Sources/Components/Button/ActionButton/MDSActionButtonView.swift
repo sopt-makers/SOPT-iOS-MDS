@@ -41,7 +41,7 @@ public struct MDSActionButtonView: View {
     public var body: some View {
         Button(action: action) {
             HStack(alignment: .center, spacing: size.iconGap) {
-                if let prefixIcon { iconView(prefixIcon, tint: prefixIconTint) }
+                if let prefixIcon { prefixIcon.view(size: size.iconSize, tint: prefixIconTint) }
 
                 if let title {
                     Text(title)
@@ -49,18 +49,11 @@ public struct MDSActionButtonView: View {
                         .lineLimit(1)
                 }
 
-                if let suffixIcon { iconView(suffixIcon, tint: suffixIconTint) }
+                if let suffixIcon { suffixIcon.view(size: size.iconSize, tint: suffixIconTint) }
             }
             .frame(maxWidth: isFullWidth ? .infinity : nil)
         }
         .buttonStyle(MDSActionButtonStyle(variant: variant, size: size))
-    }
-
-    private func iconView(_ icon: MDSIcon, tint: MDSIcon.Tint) -> some View {
-        Image(uiImage: icon.image)
-            .renderingMode(tint == .original ? .original : .template)
-            .resizable()
-            .frame(width: size.iconSize, height: size.iconSize)
     }
 }
 

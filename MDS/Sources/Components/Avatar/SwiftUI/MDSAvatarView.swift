@@ -53,12 +53,8 @@ public struct MDSAvatarView<Content: View>: View {
     }
     
     private static func placeholder(size: MDSAvatarSize) -> some View {
-        Image(uiImage: MDSIcon.userFilled.image)
-            .renderingMode(.template)
-            .resizable()
-            .scaledToFit()
+        MDSIcon.userFilled.view(size: size.rawValue / 2)
             .foregroundStyle(MDSSemanticColor.Fg.Neutral.ghost)
-            .frame(width: size.rawValue / 2, height: size.rawValue / 2)
     }
 }
 
