@@ -27,6 +27,7 @@ struct ControlCategoryView: View {
             switch category {
             case .checkbox: CheckboxCatalogView()
             case .radioButton: RadioButtonCatalogView()
+            case .toggle: ToggleCatalogView()
             default: Text(category.rawValue)
             }
         }
