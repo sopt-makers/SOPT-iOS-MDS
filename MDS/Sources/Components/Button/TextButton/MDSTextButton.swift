@@ -27,8 +27,17 @@ public final class MDSTextButton: UIControl {
         didSet { updateAppearance() }
     }
 
-    private let variant: Variant
-    private let size: Size
+    private var color: MDSTextButtonColor<UIColor> {
+        .init(
+            variant: variant,
+            isEnabled: isEnabled,
+            isHighlighted: isHighlighted,
+            customForeground: titleColor
+        )
+    }
+
+    private let variant: MDSTextButtonVariant
+    private let size: MDSTextButtonSize
     private let icon: MDSIcon?
 
     // MARK: - Subviews
@@ -60,8 +69,8 @@ public final class MDSTextButton: UIControl {
     // MARK: - Init
 
     public init(
-        variant: Variant = .default,
-        size: Size = .medium,
+        variant: MDSTextButtonVariant = .default,
+        size: MDSTextButtonSize = .medium,
         title: String,
         icon: MDSIcon? = nil
     ) {
@@ -90,8 +99,6 @@ public final class MDSTextButton: UIControl {
     }
     
     private func setupLayout() {
-        let sizeToken = SizeToken(size: size)
-        
         textLabel.setContentHuggingPriority(.required, for: .horizontal)
 
         NSLayoutConstraint.activate([
@@ -101,8 +108,8 @@ public final class MDSTextButton: UIControl {
             contentStackView.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor),
             contentStackView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor),
 
-            iconImageView.widthAnchor.constraint(equalToConstant: sizeToken.iconSize),
-            iconImageView.heightAnchor.constraint(equalToConstant: sizeToken.iconSize),
+            iconImageView.widthAnchor.constraint(equalToConstant: size.iconSize),
+            iconImageView.heightAnchor.constraint(equalToConstant: size.iconSize),
         ])
 
         [
@@ -119,71 +126,11 @@ public final class MDSTextButton: UIControl {
     private func updateAppearance() {
         backgroundColor = .clear
         
-        let sizeToken = SizeToken(size: size)
-        let colorToken = ColorToken(
-            variant: variant,
-            isEnabled: isEnabled,
-            isHighlighted: isHighlighted,
-            customForeground: titleColor
-        )
+        let foreground = color.foreground
         
         textLabel.text = title
-        textLabel.setTypography(sizeToken.typography, textColor: colorToken.foreground)
+        textLabel.setTypography(size.typography, textColor: foreground)
 
-        iconImageView.setIcon(icon, tintColor: colorToken.foreground)
-    }
-}
-
-// MARK: - Size Token
-
-private extension MDSTextButton {
-    
-    struct SizeToken {
-        let iconSize: CGFloat
-        let typography: MDSFont
-        
-        init(size: MDSTextButton.Size) {
-            switch size {
-            case .small:
-                iconSize = 16
-                typography = Typography.label4
-            case .medium:
-                iconSize = 18
-                typography = Typography.label3
-            }
-        }
-    }
-}
-
-// MARK: - Color Token
-
-private extension MDSTextButton {
-    
-    struct ColorToken {
-        let foreground: UIColor
-        
-        init(variant: MDSTextButton.Variant, isEnabled: Bool, isHighlighted: Bool, customForeground: UIColor?) {
-            guard isEnabled else {
-                foreground = SemanticColor.Fg.Neutral.Default.disabled
-                return
-            }
-            
-            if isHighlighted {
-                foreground = SemanticColor.Fg.Neutral.default
-                return
-            }
-
-            if let customForeground {
-                foreground = customForeground
-                return
-            }
-            
-            switch variant {
-            case .emphasis:
-                foreground = SemanticColor.Fg.Neutral.bold
-            case .default:
-                foreground = SemanticColor.Fg.Neutral.default
-            }
-        }
+        iconImageView.setIcon(icon, tintColor: foreground)
     }
 }
